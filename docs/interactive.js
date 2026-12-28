@@ -45,25 +45,6 @@
     ]],
   ];
 
-  const cases = [
-    ['Package installs crawl', 'Installing packages in one container takes far longer than it should.',
-      ['It only happens on the storage pool that sits on a single SSD.', 'zpool iostat points at synchronous writes.'],
-      [['The package mirror is slow', 'A slow mirror would affect every pool, not one.'], ['The disk is slow at synchronous writes'], ['The host is out of memory', 'That would slow every guest on the host.']],
-      'I turned sync off for that one dataset during the install, then set it back. A power cut in that window could have lost recent writes.'],
-    ['Two machines, one address', 'The Omada controller\'s IP address is in use by something else.',
-      ['The container list shows Omada twice.', 'Both configs have the same address.'],
-      [['The router handed out a duplicate', 'The address was in the container configs.'], ['A cable is looped into the switch', 'A loop floods the network. It doesn\'t duplicate an address.'], ['The installer was run twice']],
-      'I compared the container configs to find the copy. I ended up removing both and lost the controller login with them.'],
-    ['New containers can\'t find anything', 'Freshly made containers can\'t resolve any names.',
-      ['Only newly created containers have the problem.', 'New containers copy the host\'s DNS settings, and the host runs Tailscale.'],
-      [['They copied the wrong DNS settings'], ['The internet is down', 'An outage would hit every container, not only the new ones.'], ['Pi-hole is blocking them', 'The trouble starts earlier, with which DNS server they ask.']],
-      'That is the likely cause, though I haven\'t proven it. Setting the DNS servers when I create a container fixed it.'],
-    ['The shell freezes mid-install', 'Long installs freeze partway when I run them from my phone.',
-      ['The shell is open in the phone\'s browser.', 'Phones suspend tabs that are in the background.'],
-      [['The server is overloaded', 'The freeze is on the phone\'s side, not the server\'s.'], ['The phone paused the browser tab'], ['The install needs a reboot', 'A reboot wouldn\'t change what the phone does.']],
-      'I run tmux on the host now, so the install keeps going whatever the phone does.'],
-  ];
-
   let mode = -1, step = 0, picked = null;
 
   const paint = (lit, edges = [], off = []) => {
@@ -119,25 +100,5 @@
   svg.addEventListener('click', choose);
   svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(e); } });
 
-  $('quiz').innerHTML = cases.map(([title, text, , picks]) => `<div class="case"><h3>${title}</h3><p>${text}</p>
-    <div class="picks">${picks.map(p => `<button>${p[0]}</button>`).join('')}</div>
-    <div class="out" aria-live="polite"></div><button class="clue">Give me a clue</button></div>`).join('');
-  [...$('quiz').children].forEach((el, c) => {
-    const [, , clues, picks, answer] = cases[c];
-    const out = el.querySelector('.out'), clue = el.querySelector('.clue');
-    let shown = 0;
-    const say = (text, cls = '') => out.insertAdjacentHTML('beforeend', `<p class="${cls}">${text}</p>`);
-    clue.onclick = () => { say(clues[shown++]); clue.hidden = shown === clues.length; };
-    el.querySelectorAll('.picks button').forEach((b, i) => b.onclick = () => {
-      if (picks[i][1]) { b.disabled = true; b.className = 'wrong'; say(`Not this one. ${picks[i][1]}`); return; }
-      el.querySelectorAll('.picks button').forEach(x => x.disabled = true);
-      b.className = 'right'; clue.hidden = true;
-      out.innerHTML = '';
-      say(`That's it. ${answer}`, 'answer');
-      out.insertAdjacentHTML('beforeend', link('linux-and-proxmox-troubleshooting', 'Read the write-up'));
-    });
-  });
-
-  $('faults').hidden = false;
   render();
 }

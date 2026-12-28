@@ -1,4 +1,4 @@
-.modes button,.steps button,.quiz button{font:inherit;cursor:pointer;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px}
+.modes button,.steps button{font:inherit;cursor:pointer;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px}
 button[aria-pressed=true]{background:#26314d;border-color:var(--blue)}
 @media(hover:hover){button:hover{border-color:var(--soft)}}
 button:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
@@ -32,19 +32,6 @@ button:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 .part.off{opacity:.32}
 .part.off .net,.part.off .app,.part.off .mon,.part.off .store{fill:#5a6684}
 
-.quiz{background:var(--deep)}
-#quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(28px,5vw,72px);margin-top:36px}
-.case{border-top:1px solid var(--line);padding-top:20px}
-.case h3{color:var(--ink);font-size:20px}
-.case p{font-size:16px;margin-top:10px}
-.picks{display:grid;gap:8px;margin-top:16px}
-.quiz .picks button{text-align:start}
-.quiz .picks .right{border-color:var(--green)}
-.quiz .picks .wrong{border-color:var(--line);color:var(--soft);text-decoration:line-through}
-.quiz .clue{border:0;padding:6px 0;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
-.quiz .clue[hidden]{display:none}
-.case .answer{color:var(--ink)}
-
-@media(max-width:820px){.hero{grid-template-areas:"text" "modes" "rack" "panel";grid-template-rows:none}.rack{margin-top:24px}#quiz{grid-template-columns:minmax(0,1fr)}.panel{min-height:230px}}
-@media(max-width:480px){nav a[href="#tested"]{display:none}.modes{display:grid;grid-template-columns:1fr 1fr}.modes button{padding:6px 8px}}
+@media(max-width:820px){.hero{grid-template-areas:"text" "modes" "rack" "panel";grid-template-rows:none}.rack{margin-top:24px}.panel{min-height:230px}}
+@media(max-width:480px){.modes{display:grid;grid-template-columns:1fr 1fr}.modes button{padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){.flow{animation:none}.part,.edge{transition:none}}
