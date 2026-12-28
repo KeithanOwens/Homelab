@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keithan's homelab</title>
-<meta name="description" content="Two Proxmox hosts with self-hosted DNS filtering, a password manager, HTTPS, monitoring and backups. How I built it, what broke, and what I tested.">
+<meta name="description" content="Keithan works in IT support and runs servers at home. See how the homelab works, what broke and how it got fixed.">
 <meta property="og:title" content="Keithan's homelab">
-<meta property="og:description" content="Two Proxmox hosts, documented: how I built it, what broke, and what I tested.">
+<meta property="og:description" content="Servers I run at home: how they work, what broke and how I fixed it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cloudscapelab.com/">
 <meta property="og:image" content="https://cloudscapelab.com/dashboard.jpg">
@@ -20,8 +20,8 @@
   <nav aria-label="Main">
     <a class="brand" href="#top">cloudscapelab</a>
     <div>
-      <a href="#work">Write-ups</a>
-      <a href="#tested">Tested</a>
+      <a href="#work">Projects</a>
+      <a href="#progress">Progress</a>
       <a href="https://github.com/KeithanOwens/homelab">GitHub</a>
     </div>
   </nav>
@@ -30,15 +30,15 @@
 <main id="top">
 <section class="band hero">
   <div>
-    <h1>I'm Keithan. I run a homelab and write down how it works.</h1>
-    <p class="lead">A Proxmox server at home runs my DNS filtering, password manager, HTTPS, monitoring and backups, and a second one is set aside for game servers. I built it to get better at networking and servers, starting with the wiring in the walls.</p>
-    <p class="actions"><a class="button" href="#work">Read the write-ups</a> <a href="https://github.com/KeithanOwens/homelab">View the repo on GitHub</a></p>
+    <h1>Hi, I'm Keithan. I&nbsp;build and run my own servers at home.</h1>
+    <p class="lead">I work in IT support, and this is my homelab: a place to practice by running things I really use. It keeps my passwords, backs itself up every night and tells me when something breaks.</p>
+    <p class="actions"><a class="button" href="#work">See the projects</a> <a href="https://github.com/KeithanOwens/homelab">View it on GitHub</a></p>
   </div>
   <div class="modes" id="modes" role="group" aria-label="What to show on the drawing"></div>
   <div class="panel" id="panel" aria-live="polite"></div>
-  <svg class="rack" viewBox="0 0 560 606" role="group" aria-labelledby="rt rd">
+  <svg class="rack" viewBox="28 12 520 588" role="group" aria-labelledby="rt rd">
     <title id="rt">Drawing of the homelab</title>
-    <desc id="rd">The internet reaches an Xfinity XB10 router. The router feeds a Beelink mini PC directly, and a switch over coax. The switch feeds a ThinkStation P710 that runs eight services.</desc>
+    <desc id="rd">The internet reaches a router. The router connects to a second server directly, and to a network switch over TV cable. The switch connects to the main server, which runs eight services.</desc>
     <defs>
       <linearGradient id="case" x1="0" x2="1"><stop offset="0" stop-color="#2b3347"/><stop offset="1" stop-color="#1b2130"/></linearGradient>
       <linearGradient id="pale" x1="0" x2="1"><stop offset="0" stop-color="#dfe5f2"/><stop offset="1" stop-color="#a9b4cb"/></linearGradient>
@@ -52,96 +52,90 @@
     <path d="M64 56h72M100 20c-22 22-22 50 0 72M100 20c22 22 22 50 0 72" fill="none" stroke="#6E9FFF" stroke-width="2"/>
     <text x="148" y="62">Internet</text>
     </g>
-    <g class="part" data-part="router" role="button" tabindex="0" aria-label="XB10 router">
+    <g class="part" data-part="router" role="button" tabindex="0" aria-label="Router">
     <rect x="66" y="130" width="68" height="126" rx="12" fill="url(#pale)"/>
     <rect x="116" y="130" width="18" height="126" rx="9" fill="#8490ab" opacity=".55"/>
     <rect x="86" y="142" width="22" height="4" rx="2" fill="#6E9FFF"/>
-    <text x="148" y="238">XB10 router</text>
+    <text x="148" y="238">Router</text>
     </g>
-    <g class="part" data-part="beelink" role="button" tabindex="0" aria-label="Beelink mini PC">
+    <g class="part" data-part="beelink" role="button" tabindex="0" aria-label="Second server">
     <rect x="336" y="66" width="128" height="94" rx="12" fill="url(#case)" stroke="#B794F6" stroke-width="2"/>
     <circle cx="438" cy="136" r="6" fill="#B794F6"/>
     <rect x="356" y="128" width="20" height="8" rx="2" fill="#0d1018"/><rect x="384" y="128" width="20" height="8" rx="2" fill="#0d1018"/>
     <path d="M356 86h88M356 97h88M356 108h88" stroke="#0d1018" stroke-width="4" stroke-linecap="round"/>
-    <text x="336" y="46">Beelink mini PC</text>
+    <text x="336" y="46">Second server</text>
     </g>
-    <g class="part" data-part="switch" role="button" tabindex="0" aria-label="Switch">
+    <g class="part" data-part="switch" role="button" tabindex="0" aria-label="Network switch">
     <rect x="40" y="336" width="120" height="80" rx="8" fill="url(#case)" stroke="#6E9FFF" stroke-width="2"/>
     <g fill="#0d1018"><rect x="52" y="364" width="18" height="16" rx="2"/><rect x="78" y="364" width="18" height="16" rx="2"/><rect x="104" y="364" width="18" height="16" rx="2"/><rect x="130" y="364" width="18" height="16" rx="2"/><rect x="52" y="388" width="18" height="16" rx="2"/><rect x="78" y="388" width="18" height="16" rx="2"/><rect x="104" y="388" width="18" height="16" rx="2"/><rect x="130" y="388" width="18" height="16" rx="2"/></g>
     <g fill="#6E9FFF"><circle cx="61" cy="352" r="3"/><circle cx="87" cy="352" r="3"/><circle cx="139" cy="352" r="3"/></g>
-    <text x="40" y="446">Switch</text>
+    <text x="40" y="446">Network switch</text>
     </g>
-    <g class="part" data-part="coax" role="button" tabindex="0" aria-label="Coax link"><rect class="hit" x="80" y="262" width="110" height="68"/><text class="s" x="116" y="302">Coax</text></g>
-    <g class="part" data-part="p710" role="button" tabindex="0" aria-label="ThinkStation P710">
+    <g class="part" data-part="coax" role="button" tabindex="0" aria-label="TV cable link"><rect class="hit" x="80" y="262" width="110" height="68"/><text class="s" x="116" y="302">TV cable</text></g>
+    <g class="part" data-part="p710" role="button" tabindex="0" aria-label="Main server">
     <rect x="240" y="256" width="296" height="336" rx="14" fill="url(#case)" stroke="#6E9FFF" stroke-width="2"/>
-    <text x="262" y="292">ThinkStation P710</text></g>
+    <text x="262" y="292">Main server</text></g>
     <g id="bays"></g>
   </svg>
 </section>
 
 <section class="band story">
-  <h2>It started with dead Ethernet jacks</h2>
-  <p>Every room in the apartment had an Ethernet jack, and none of them worked. The cables ran into a telephone module in the patch box. I replaced it with a switch fed over the coax, then found a splitter that was choking the link.</p>
+  <h2>It started with dead network jacks</h2>
+  <p>Every room in my apartment had a network jack, and none of them worked. The cables all ended in a box made for telephones. I swapped it for a network switch, then found that a cable splitter was slowing everything down.</p>
   <ol class="speed">
-    <li><span>Telephone module in the patch box</span><b>No signal</b><i style="--w:0%"></i></li>
-    <li><span>Switch and MoCA adapter</span><b>About 50 Mbps</b><i style="--w:5%"></i></li>
-    <li><span>MoCA-rated splitters</span><b>About 1000 Mbps</b><i style="--w:100%"></i></li>
+    <li><span>With the telephone box</span><b>No signal</b><i style="--w:0%"></i></li>
+    <li><span>With a network switch</span><b>About 50 Mbps</b><i style="--w:5%"></i></li>
+    <li><span>With the right splitters</span><b>About 1000 Mbps</b><i style="--w:100%"></i></li>
   </ol>
-  <p class="note">Still open: the upstairs jacks link at 100 Mbps, most likely from a damaged or miswired pair. <a href="https://github.com/KeithanOwens/homelab/blob/main/network-cabling-and-diagnostics/README.md">Read how I traced it</a></p>
+  <p class="note">That last bar is the full speed of my internet plan. The upstairs jacks still top out at 100 Mbps, most likely because of a damaged or miswired cable. <a href="https://github.com/KeithanOwens/homelab/blob/main/network-cabling-and-diagnostics/README.md">Read how I tracked it down</a></p>
 </section>
 
 <section class="band dash">
-  <h2>Both hosts on one dashboard</h2>
-  <p>Prometheus collects the metrics, Loki keeps the logs and Grafana draws them. Alerts go to Discord. The spike at 2 AM is the nightly backup.</p>
-  <a href="dashboard.jpg"><img src="dashboard.jpg" width="1604" height="798" loading="lazy" alt="Grafana dashboard with service status, CPU, memory and uptime for two hosts, graphs for each guest, storage use, network traffic and log lines"></a>
+  <h2>Keeping an eye on everything</h2>
+  <p>This screen shows how both servers are doing. If a service stops working, I get a message on Discord. The spike at 2 AM is the nightly backup.</p>
+  <a href="dashboard.jpg"><picture><source media="(max-width:600px)" srcset="dashboard-phone.jpg" width="801" height="368"><img src="dashboard-wide.jpg" width="1604" height="368" loading="lazy" alt="Monitoring screen with processor use, memory use and uptime for both servers, and a graph of processor use over a day"></picture></a>
   <p class="note">Screenshot from December 28, 2026. <a href="https://github.com/KeithanOwens/homelab/blob/main/monitoring-and-alerting/README.md">How the monitoring works</a></p>
 </section>
 
 <section class="band" id="work">
-  <h2>Write-ups</h2>
+  <h2>Projects</h2>
+  <p>Each one opens on GitHub, where I go into the technical detail.</p>
   <div class="cols" id="list"></div>
-  <noscript><p><a href="https://github.com/KeithanOwens/homelab">All write-ups are on GitHub.</a></p></noscript>
+  <noscript><p><a href="https://github.com/KeithanOwens/homelab">All the projects are on GitHub.</a></p></noscript>
 </section>
 
-<section class="band tested" id="tested">
+<section class="band tested" id="progress">
   <div>
-    <h2>What I've tested, and what I haven't</h2>
-    <p>A configured backup and a working backup are different things, so I keep them apart.</p>
+    <h2>What works, and what's next</h2>
+    <p>I only call something done once I've tested it. The rest is on my list.</p>
   </div>
   <div class="two">
     <div>
-      <h3>Tested</h3>
+      <h3>Tested and working</h3>
       <ul class="yes">
-        <li>Restoring the Pi-hole container from backup</li>
-        <li>Uptime Kuma alerts to Discord</li>
-        <li>Proxmox alerts to Discord</li>
-        <li>Backup Server alerts to Discord</li>
+        <li>Restoring a service from its backup</li>
+        <li>Alerts when a service goes down</li>
+        <li>Alerts from the main server</li>
+        <li>Alerts from the backup system</li>
       </ul>
     </div>
     <div>
-      <h3>Not yet</h3>
+      <h3>Coming up</h3>
       <ul class="no">
-        <li>Restoring the password manager</li>
-        <li>The Grafana disk alert</li>
-        <li>A backup copy outside the main machine</li>
+        <li>My own WiFi access points</li>
+        <li>My own router, with separate networks for different devices</li>
+        <li>A backup copy outside the main server</li>
+        <li>A practice restore of the password manager</li>
+        <li>A test of the full-disk alert</li>
       </ul>
     </div>
   </div>
-</section>
-
-<section class="band next">
-  <h2>What's next</h2>
-  <ol>
-    <li><b>Access points</b><span>Two Omada access points, managed from one controller.</span></li>
-    <li><b>OPNsense and VLANs</b><span>My own router on a small separate box, in place of the ISP's.</span></li>
-    <li><b>Off-machine backup</b><span>Every backup copy is inside one machine today.</span></li>
-  </ol>
 </section>
 </main>
 
 <footer class="band">
-  <p><b>Keithan</b><br>The write-ups, dashboard file and scripts are all in the repo.<br><a href="mailto:keithan@cloudscapelab.com">keithan@cloudscapelab.com</a></p>
-  <a class="button" href="https://github.com/KeithanOwens/homelab">github.com/KeithanOwens/homelab</a>
+  <p><b>Keithan</b><br>Questions or feedback? I'd like to hear from you.<br><a href="mailto:keithan@cloudscapelab.com">keithan@cloudscapelab.com</a></p>
+  <a class="button" href="https://github.com/KeithanOwens/homelab">View it on GitHub</a>
 </footer>
 <script src="main.js"></script>
 <script src="interactive.js"></script>

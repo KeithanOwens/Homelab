@@ -1,33 +1,35 @@
 {
   const repo = 'https://github.com/KeithanOwens/homelab/blob/main/';
 
+  // [name, color, plain label]
   const bays = [
-    ['Caddy', 'net'], ['Pi-hole', 'app'],
-    ['Vaultwarden', 'app'], ['Homepage', 'app'],
-    ['Grafana', 'mon'], ['Uptime Kuma', 'mon'],
-    ['Loki', 'mon'], ['Backups', 'store'],
+    ['Caddy', 'net', 'Secure web'], ['Pi-hole', 'app', 'Ad blocking'],
+    ['Vaultwarden', 'app', 'Passwords'], ['Homepage', 'app', 'Start page'],
+    ['Grafana', 'mon', 'Dashboards'], ['Uptime Kuma', 'mon', 'Status'],
+    ['Loki', 'mon', 'Logs'], ['Backups', 'store', 'Backups'],
   ];
-  document.getElementById('bays').innerHTML = bays.map(([name, kind], i) => {
+  document.getElementById('bays').innerHTML = bays.map(([name, kind, label], i) => {
     const x = 258 + (i % 2) * 132, y = 310 + Math.floor(i / 2) * 68;
-    return `<g class="part" data-part="${name}" role="button" tabindex="0" aria-label="${name}"><rect class="tile" x="${x}" y="${y}" width="126" height="60" rx="6" fill="#0d1018"/>
+    return `<g class="part" data-part="${name}" role="button" tabindex="0" aria-label="${label}"><rect class="tile" x="${x}" y="${y}" width="126" height="60" rx="6" fill="#0d1018"/>
       <rect class="${kind}" x="${x}" y="${y + 18}" width="4" height="24" rx="2"/>
-      <text class="s" x="${x + 13}" y="${y + 36}">${name}</text></g>`;
+      <text class="s label" x="${x + 13}" y="${y + 27}">${label}</text>
+      <text class="tool" x="${x + 13}" y="${y + 46}">${name === 'Backups' ? 'Proxmox Backup' : name}</text></g>`;
   }).join('');
 
   const groups = [
     ['Networking', [
-      ['network-cabling-and-diagnostics', 'Network cabling and diagnostics', 'Dead jacks and slow MoCA speeds in a rental'],
-      ['network-design', 'Network design', 'The network today, and the OPNsense and VLAN plan'],
-      ['secure-remote-access', 'Secure remote access and HTTPS', 'Tailscale and a wildcard certificate, with no inbound ports'],
+      ['network-cabling-and-diagnostics', 'Network cabling and diagnostics', 'How I got dead network jacks working'],
+      ['network-design', 'Network design', 'How everything connects today, and what I plan to change'],
+      ['secure-remote-access', 'Secure remote access', 'Getting in from anywhere without opening my network to the internet'],
     ]],
     ['Servers', [
-      ['hardware-and-virtualization', 'Hardware and virtualization', 'Two Proxmox hosts, each with its own role'],
-      ['self-hosted-services', 'Self-hosted services', 'DNS filtering, passwords, reverse proxy and a start page'],
+      ['hardware-and-virtualization', 'Hardware and virtualization', 'The two servers and what each one is for'],
+      ['self-hosted-services', 'Self-hosted services', 'The apps I run myself, such as my password manager'],
     ]],
-    ['Operations', [
-      ['backup-and-recovery', 'Backup and recovery', 'Nightly backups, a second copy and a tested restore'],
-      ['monitoring-and-alerting', 'Monitoring and alerting', 'Metrics, logs and uptime checks'],
-      ['linux-and-proxmox-troubleshooting', 'Linux and Proxmox troubleshooting', 'Real faults: symptom, cause and fix'],
+    ['Keeping it running', [
+      ['backup-and-recovery', 'Backup and recovery', 'Nightly backups, and a test that one really restores'],
+      ['monitoring-and-alerting', 'Monitoring and alerting', 'How I find out when something breaks'],
+      ['linux-and-proxmox-troubleshooting', 'Troubleshooting', 'Real problems, what caused them and how I got past them'],
     ]],
   ];
   document.getElementById('list').innerHTML = groups.map(([title, items]) =>

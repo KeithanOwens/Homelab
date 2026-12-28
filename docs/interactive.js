@@ -6,42 +6,42 @@
 
   // part: [title, text, write-up folder, link text]
   const parts = {
-    internet: ['Internet', 'Nothing here is open to it. No service needs an inbound port, because I connect from outside through Tailscale.', 'secure-remote-access', 'How remote access works'],
-    router: ['XB10 router', 'The Xfinity gateway handles routing, DHCP and WiFi for the whole house. I plan to move routing to my own OPNsense box.', 'network-design', 'See the network plan'],
-    coax: ['Coax link', 'A MoCA adapter carries Ethernet over the coax already in the walls. Swapping the splitters for MoCA-rated ones took downloads from about 50 to about 1000 Mbps.', 'network-cabling-and-diagnostics', 'How I traced it'],
-    switch: ['Switch', 'An 8-port TP-Link TL-SG108E in the patch box. It replaced a telephone module and feeds the wall jacks in each room. It supports VLANs, but I haven\'t set them up yet.', 'network-cabling-and-diagnostics', 'The patch box story'],
-    beelink: ['Beelink mini PC', 'A second Proxmox host with a Ryzen 5 and 16 GB of RAM, reserved for game servers. None are running on it right now.', 'hardware-and-virtualization', 'More on the hardware'],
-    p710: ['ThinkStation P710', 'The main Proxmox host, with 64 GB of RAM. Each service runs in its own container or VM, so I can restore one without touching the others.', 'hardware-and-virtualization', 'More on the hardware'],
-    'Caddy': ['Caddy', 'The reverse proxy. It gives each web service its own hostname and valid HTTPS, using one wildcard certificate checked through Cloudflare DNS.', 'secure-remote-access', 'How the certificate works'],
-    'Pi-hole': ['Pi-hole', 'Filters DNS with extra blocklists. Only the P710 uses it so far. The rest of the house moves over once OPNsense is in place.', 'self-hosted-services', 'More on the services'],
-    'Vaultwarden': ['Vaultwarden', 'My own password manager. It is backed up every night, but I haven\'t tested restoring it yet.', 'self-hosted-services', 'More on the services'],
-    'Homepage': ['Homepage', 'The start page, with links to both hosts and status dots for the main services. It runs in Docker, inside its own VM.', 'self-hosted-services', 'See the start page'],
-    'Grafana': ['Grafana', 'Draws the metrics that Prometheus collects from both hosts, on one page. It also has a rule for any disk that goes over 85%.', 'monitoring-and-alerting', 'How the monitoring works'],
-    'Uptime Kuma': ['Uptime Kuma', 'Checks whether the main services answer and when certificates expire. It sends a Discord alert when something goes down.', 'monitoring-and-alerting', 'How the alerts work'],
-    'Loki': ['Loki', 'Stores the P710\'s logs, so I can read them beside the graphs in Grafana.', 'monitoring-and-alerting', 'How the monitoring works'],
-    'Backups': ['Backups', 'Proxmox Backup Server saves the guests every night at 2 AM, then copies them to a second disk. I tested a restore with Pi-hole.', 'backup-and-recovery', 'How I tested it'],
+    internet: ['Internet', 'None of my services are open to it. When I\'m away, I connect through a private, encrypted link called Tailscale.', 'secure-remote-access', 'How remote access works'],
+    router: ['Router', 'The box from my internet provider. It runs the WiFi and directs traffic for the whole home. I plan to have my own router take over directing the traffic.', 'network-design', 'See the network plan'],
+    coax: ['TV cable', 'The network runs over the TV cable already in the walls, so I didn\'t have to run new wires. The right splitters took it from about 50 to about 1000 Mbps.', 'network-cabling-and-diagnostics', 'How I tracked it down'],
+    switch: ['Network switch', 'It connects the wall jacks in every room. It took the place of a telephone box that couldn\'t carry a network at all.', 'network-cabling-and-diagnostics', 'Read the full story'],
+    beelink: ['Second server', 'A Beelink mini PC set aside for game servers, so games stay apart from everything else. None are running right now.', 'hardware-and-virtualization', 'More on the hardware'],
+    p710: ['Main server', 'A Lenovo ThinkStation P710 workstation. Each service runs in its own separate space, so I can fix or restore one without touching the others.', 'hardware-and-virtualization', 'More on the hardware'],
+    'Caddy': ['Secure web', 'Caddy gives each service its own web address and an encrypted connection, the padlock you see in a browser.', 'secure-remote-access', 'How it works'],
+    'Pi-hole': ['Ad blocking', 'Pi-hole blocks ads and known harmful sites. Only the main server uses it so far. The rest of my home comes next, once I have my own router.', 'self-hosted-services', 'More on the services'],
+    'Vaultwarden': ['Passwords', 'Vaultwarden is a password manager that I run myself. It is backed up every night.', 'self-hosted-services', 'More on the services'],
+    'Homepage': ['Start page', 'One page with links to everything I run, and a dot that shows whether each main service is up.', 'self-hosted-services', 'See the start page'],
+    'Grafana': ['Dashboards', 'Grafana turns numbers from both servers into graphs, so I can see how they are doing at a glance.', 'monitoring-and-alerting', 'How the monitoring works'],
+    'Uptime Kuma': ['Status checks', 'Uptime Kuma keeps checking that each main service answers. If one stops, I get a message on Discord.', 'monitoring-and-alerting', 'How the alerts work'],
+    'Loki': ['Logs', 'Loki keeps a record of what the main server has been doing, which helps when I need to work out what went wrong.', 'monitoring-and-alerting', 'How the monitoring works'],
+    'Backups': ['Backups', 'The services on this server are copied at 2 AM every night, then copied again to a second disk. I\'ve tested that a backup really restores.', 'backup-and-recovery', 'How I tested it'],
   };
 
   // step: [title, text, lit parts, lit edges, parts that are off]
   const all = ['p710', ...tiles];
   const scenarios = [
     ['Connect from away', 'secure-remote-access', [
-      ['I open my password manager on my phone', 'I\'m away from home, so the phone connects through Tailscale. The traffic is encrypted.', ['internet'], []],
-      ['It comes in without an open port', 'The router has no port forwarded to any service. The connection crosses it, the coax and the switch to reach the P710.', ['internet', 'router', 'coax', 'switch', 'p710'], ['isp', 'coax', 'lan']],
-      ['Caddy answers', 'The P710 passes the request to Caddy, which picks the service by hostname and serves it over HTTPS.', ['p710', 'Caddy'], ['lan']],
-      ['Vaultwarden opens', 'The password manager loads as if I were at home, and nothing was exposed to the internet.', ['p710', 'Caddy', 'Vaultwarden'], []],
+      ['I need a password while I\'m out', 'My phone connects home through Tailscale, a private and encrypted link.', ['internet'], []],
+      ['It gets in without an open door', 'The router doesn\'t let strangers in. Only my own devices can use the private link to reach the main server.', ['internet', 'router', 'coax', 'switch', 'p710'], ['isp', 'coax', 'lan']],
+      ['The request finds the right service', 'Caddy looks at the web address and passes the request to the password manager over a secure connection.', ['p710', 'Caddy'], ['lan']],
+      ['The password manager opens', 'It works just as it does at home, and nothing had to be opened to the internet.', ['p710', 'Caddy', 'Vaultwarden'], []],
     ]],
     ['Nightly backup', 'backup-and-recovery', [
-      ['2 AM: the backup starts', 'Proxmox Backup Server saves the containers and VMs on the P710. This is the spike on the dashboard below.', all, []],
-      ['A second copy is made', 'A sync job copies the backups to a separate disk, so they aren\'t held on only one.', ['p710', 'Backups'], []],
-      ['Discord gets the result', 'The backup server sends its job notifications to Discord. I have tested that path.', ['p710', 'Backups', 'switch', 'coax', 'router', 'internet'], ['lan', 'coax', 'isp']],
-      ['What\'s still missing', 'Both copies are inside the P710. A backup outside this machine is on my list.', ['p710', 'Backups'], []],
+      ['2 AM: the backup starts', 'The services on the main server are saved while I sleep. You can see the spike in the graph below.', all, []],
+      ['A second copy is made', 'The backup is copied to a separate disk, so one failed disk can\'t take both copies.', ['p710', 'Backups'], []],
+      ['I get a message', 'The backup system reports to me on Discord, so I don\'t have to go and check.', ['p710', 'Backups', 'switch', 'coax', 'router', 'internet'], ['lan', 'coax', 'isp']],
+      ['What comes next', 'Both copies are still inside one machine. Keeping one somewhere else is on my list.', ['p710', 'Backups'], []],
     ]],
-    ['Unplug the P710', 'monitoring-and-alerting', [
-      ['Every service stops', 'All eight services here run on this one machine. Remote access stops too, because Tailscale runs on it.', all, [], all],
-      ['The house stays online', 'The router still handles routing, DHCP and WiFi, and only the P710 uses Pi-hole for DNS. The Beelink keeps running.', ['internet', 'router', 'coax', 'switch', 'beelink'], ['isp', 'coax', 'bee'], all],
-      ['No alert goes out', 'The monitoring runs on the machine that just stopped, so nothing is left to tell me. That is a gap I know about.', ['Grafana', 'Uptime Kuma', 'Loki'], [], all],
-      ['What would fix it', 'An off-machine backup is on the list of next work. The alerts need something watching from outside the P710.', ['p710', 'Backups'], [], all],
+    ['Unplug the server', 'monitoring-and-alerting', [
+      ['Everything on it stops', 'All eight services run on this one machine, so they go down together. So does my way in from outside.', all, [], all],
+      ['The home stays online', 'The internet and WiFi don\'t depend on this server, so everyone else can carry on. The second server keeps running too.', ['internet', 'router', 'coax', 'switch', 'beelink'], ['isp', 'coax', 'bee'], all],
+      ['The alerts stop too', 'The system that watches for problems runs on the same machine, so it can\'t report its own outage.', ['Grafana', 'Uptime Kuma', 'Loki'], [], all],
+      ['What I take from it', 'Something outside this machine should be watching it. Playing through failures like this shows me what to improve.', ['p710'], [], all],
     ]],
   ];
 
@@ -65,7 +65,7 @@
       svg.classList.add('pick');
       const p = parts[picked];
       $('panel').innerHTML = p ? `<h2>${p[0]}</h2><p>${p[1]}</p>${link(p[2], p[3])}`
-        : '<h2>Tap anything in the drawing</h2><p>Each device and service opens a short note on what it does and why it\'s there.</p>';
+        : '<h2>Tap anything in the drawing</h2><p>You\'ll get a short note on what it does.</p>';
       return;
     }
     svg.classList.remove('pick');
@@ -75,7 +75,7 @@
     $('panel').innerHTML = `<h2>${title}</h2><p>${text}</p>
       <div class="steps"><button id="back"${step ? '' : ' disabled'}>Back</button>
       <button id="next">${step < steps.length - 1 ? 'Next' : 'Start again'}</button><span>Step ${step + 1} of ${steps.length}</span></div>
-      ${step === steps.length - 1 ? link(dir, 'Read the full write-up') : ''}`;
+      ${step === steps.length - 1 ? link(dir, 'Read more about it') : ''}`;
     const go = (n, id) => { step = n; render(); const b = $(id); (b.disabled ? $('next') : b).focus({ preventScroll: true }); };
     $('back').onclick = () => go(step - 1, 'back');
     $('next').onclick = () => go((step + 1) % steps.length, 'next');
