@@ -32,6 +32,17 @@ flowchart LR
     pbs["Backup Server"] -->|job notifications| discord
 ```
 
+## The overview dashboard
+
+![Grafana dashboard with host CPU, memory, disk use, guests running, uptime, and graphs for each guest](grafana-overview.jpg)
+
+One page with the host at the top and each guest below it, over 24 hours. Two things show up in this one:
+
+- **The nightly backup.** The spike at 2 AM on the network graph is the backup job, and the backup server's CPU rises with it.
+- **The duplicate container.** Omada is listed twice because its installer had been run twice. Both lines end where I removed them. The full story is on the [troubleshooting page](../linux-and-proxmox-troubleshooting/README.md).
+
+The dashboard file is here if you want to import it: [homelab-overview.json](homelab-overview.json).
+
 ## Where the alerts go
 
 My alerts go to Discord. There are four sources:
