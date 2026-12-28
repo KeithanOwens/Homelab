@@ -18,6 +18,8 @@ The wiring story is separate: Ethernet jacks with no signal, a telephone module 
 
 **Symptom:** The source build of Vaultwarden on Debian failed.
 
+**Cause:** I did not track it down.
+
 **Fix:** I switched to the packaged Alpine build.
 
 ## Package installs crawled on one pool

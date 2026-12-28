@@ -4,18 +4,18 @@
 
 This is how I reach my services, both at home and away, and how they get valid HTTPS without being opened to the internet.
 
-## What It Does
+## What it does
 
 - Lets me get into my home LAN from outside using Tailscale.
 - Gives each service its own hostname.
 - Serves those hostnames over HTTPS with a wildcard certificate.
 - Needs no inbound port for any service.
 
-## How It Fits Together
+## How it fits together
 
 ```mermaid
 flowchart LR
-    away["Me, away from home"] -->|Tailscale| router["P710: Tailscale subnet router"]
+    away["Me, away from home"] -.->|Tailscale| router["P710: Tailscale subnet router"]
     router --> caddy["Caddy"]
     home["Devices at home"] --> caddy
     caddy --> services["Services, one hostname each"]
@@ -38,9 +38,9 @@ flowchart LR
 
 **The wildcard DNS record** points at a private address. The names resolve publicly, but the services behind them are only reachable at home or over Tailscale.
 
-**Uptime Kuma** watches every service, including when the certificate expires.
+**Uptime Kuma** checks the main services and the certificate expiry date.
 
-## Why I Set It Up This Way
+## Why I set it up this way
 
 **No open ports.** Tailscale gives me encrypted access from anywhere without opening ports on the XB10 or exposing anything directly to the internet.
 
@@ -48,10 +48,10 @@ flowchart LR
 
 **A limited API token.** Caddy needs a Cloudflare token to complete the challenge. It is limited to one zone, with DNS edit and zone read.
 
-## What's Still Missing
+## What's still missing
 
 The Xfinity XB10 still handles routing, DHCP and WiFi, and no VLANs are configured yet. The plan to change that with OPNsense is on the [network page](../network-design/README.md).
 
 ---
 
-[All skills](../README.md) | Next: [Backup and Recovery](../backup-and-recovery/README.md)
+[All skills](../README.md) | Next: [Hardware and Virtualization](../hardware-and-virtualization/README.md)

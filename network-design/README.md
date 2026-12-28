@@ -4,7 +4,7 @@
 
 This covers how my home network is actually set up right now, plus what I'm planning to build next. I wanted to keep these separate so this doc always reflects what's actually running, not just what I've researched or started planning.
 
-## Current State
+## Current state
 
 ```mermaid
 flowchart TD
@@ -13,7 +13,7 @@ flowchart TD
 (Stock Router Mode)
 Handles routing, DHCP, WiFi"]
 
-    SWITCH["Switch"]
+    SWITCH["TP-Link TL-SG108E switch"]
 
     subgraph HOST["Proxmox Host - ThinkStation P710"]
         direction TB
@@ -24,7 +24,8 @@ Handles routing, DHCP, WiFi"]
         VAULT["Vaultwarden
 (password manager)"]
         CADDY["Caddy
-(reverse proxy / HTTPS)"]
+(HTTPS reverse proxy
+for the web services)"]
         MON["Prometheus, Loki,
 Alloy, Grafana"]
         PBS["Proxmox Backup Server
@@ -33,7 +34,11 @@ Alloy, Grafana"]
         TAILSCALE["Tailscale
 (remote VPN access, subnet router)"]
 
+        HOME["Homepage dashboard
+(Docker in a VM)"]
+
         CADDY --> VAULT
+        CADDY --> HOME
         TAILSCALE ~~~ PIHOLE
         PIHOLE ~~~ PBS
         UPTIME ~~~ MON
@@ -49,7 +54,8 @@ Alloy, Grafana"]
     CLIENT["Wired + WiFi Clients"]
 
     ISP --> XB10
-    XB10 --> SWITCH
+    XB10 -->|"MoCA over coax"| SWITCH
+    XB10 --> BEE
     SWITCH --> HOST
     PDM -.->|"shown in one view"| BEE
     XB10 -.WiFi.-> CLIENT
@@ -63,30 +69,32 @@ Alloy, Grafana"]
     classDef store fill:#B45309,stroke:#FCD34D,color:#FFFFFF,rx:8,ry:8
     class ISP,CLIENT,REMOTE net
     class XB10,SWITCH,TAILSCALE,CADDY edge
-    class PIHOLE,VAULT,GAME app
+    class PIHOLE,VAULT,HOME,GAME app
     class UPTIME,MON,PDM mon
     class PBS store
     style HOST fill:#64748B1F,stroke:#64748B,rx:10,ry:10
     style BEE fill:#64748B1F,stroke:#64748B,rx:10,ry:10
     linkStyle default stroke:#8B949E,stroke-width:1.5px
-    linkStyle 1,2,3,4 stroke:none,stroke-width:0px
+    linkStyle 2,3,4,5 stroke:none,stroke-width:0px
 ```
 
 ### What's running and why I set it up this way
 
 **XB10 in stock router mode**
-Right now the XB10 is handling all the routing, DHCP, and WiFi itself. It's the ISP's all-in-one gateway, so I haven't swapped it out for my own router yet. It works fine day to day, but it also means the ISP's hardware is making the routing and firewall decisions instead of me, which is the main thing I want to change in the next phase.
+Right now the XB10 is handling all the routing, DHCP, and WiFi itself. It's the ISP's all-in-one gateway, and I haven't moved routing to my own router yet. It works fine day to day, but it also means the ISP's hardware is making the routing and firewall decisions instead of me, which is the main thing I want to change with OPNsense.
 
 **Proxmox running my self-hosted services**
-Instead of running a separate machine for every service, I'm using Proxmox on the ThinkStation P710 to run everything as isolated containers/VMs. Right now that includes Pi-hole for network-wide DNS filtering and ad blocking, Uptime Kuma so I actually know when something goes down instead of finding out the hard way, Vaultwarden as my own password manager, Caddy sitting in front of it handling HTTPS, and a Prometheus/Loki/Alloy/Grafana stack for system metrics and logs with alerts sent to Discord. Proxmox Backup Server runs there too, taking the nightly guest backups.
+Instead of running a separate machine for every service, I'm using Proxmox on the ThinkStation P710 to run everything as isolated containers/VMs. Right now that includes Pi-hole for DNS filtering and ad blocking, Uptime Kuma so I actually know when something goes down instead of finding out the hard way, Vaultwarden as my own password manager, Caddy as the reverse proxy that gives each web service its own hostname over HTTPS, a Homepage dashboard in a Docker VM, and a Prometheus/Loki/Alloy/Grafana stack for system metrics and logs with alerts sent to Discord. Proxmox Backup Server runs there too, taking the nightly guest backups.
+
+Only the P710 uses Pi-hole for DNS so far. The rest of the house doesn't use it yet. I plan to move it over once OPNsense is in place.
 
 **Beelink EQR6 for game servers**
-A second Proxmox VE host, reserved for game servers. It isn't clustered with the P710; Proxmox Datacenter Manager on the P710 shows both hosts in one place. No game server is running on it right now.
+A second Proxmox VE host, reserved for game servers and plugged straight into the XB10. It isn't clustered with the P710; Proxmox Datacenter Manager on the P710 shows both hosts in one place. No game server is running on it right now.
 
 **Tailscale for remote access**
 The P710 runs Tailscale as a subnet router. This gives me encrypted access into my home network from anywhere without opening ports on the XB10 or exposing anything directly to the internet.
 
-## What's Next: OPNsense
+## What's next: access points, then OPNsense
 
 ```mermaid
 flowchart TD
@@ -98,10 +106,11 @@ flowchart TD
 (bare metal, planned)
 Intel N5105, four 2.5G ports"]
 
-    SWITCH["Easy Smart Switch
+    SWITCH["TP-Link TL-SG108E switch
 (VLAN-capable, not configured yet)"]
 
     P710["Proxmox Host - ThinkStation P710"]
+    BEE["Proxmox Host - Beelink EQR6"]
 
     APS["Access Points
 (owned, not set up)"]
@@ -111,7 +120,10 @@ Intel N5105, four 2.5G ports"]
     XB10 -->|"WAN"| OPN
     OPN -->|"LAN"| SWITCH
     SWITCH --> P710
-    SWITCH --> APS
+    SWITCH --> BEE
+    SWITCH --> POE["PoE injectors
+or PoE switch"]
+    POE --> APS
     APS --> CLIENT
     SWITCH --> CLIENT
 
@@ -120,9 +132,9 @@ Intel N5105, four 2.5G ports"]
     classDef app fill:#0F766E,stroke:#5EEAD4,color:#FFFFFF,rx:8,ry:8
     classDef planned stroke-dasharray:5 4,stroke-width:2px
     class ISP,CLIENT net
-    class XB10,OPN,SWITCH,APS edge
-    class P710 app
-    class XB10,OPN,APS planned
+    class XB10,OPN,SWITCH,POE,APS edge
+    class P710,BEE app
+    class XB10,OPN,POE,APS planned
     linkStyle default stroke:#8B949E,stroke-width:1.5px
 ```
 
@@ -134,11 +146,11 @@ Right now the ISP's gateway controls routing and DHCP. Moving that over to OPNse
 **Bridge mode and a separate OPNsense box**
 I'd switch the XB10 into bridge mode so it just becomes a modem. OPNsense would run on its own small fanless box, bare metal, not as a VM on the P710. The plan is a box with an Intel N5105 and four 2.5G Intel ports.
 
-**Easy Smart switch and VLANs**
+**The switch and VLANs**
 The TL-SG108E is an Easy Smart switch that supports 802.1Q VLANs. VLANs would let me split devices into their own networks, like keeping IoT or guest devices separate from my trusted devices. VLANs aren't configured yet.
 
-**Where this stands:** Planned, not built yet. The two Omada access points are owned but not set up yet. It's the next big project after what's already running above.
+**Where this stands:** Planned, not built yet. The access points come first, then OPNsense. I own two Omada access points, but they aren't set up yet. They need PoE, which the TL-SG108E doesn't supply, so they'll need injectors or a PoE switch.
 
 ---
 
-[All skills](../README.md) | Next: [Self-Hosted Services](../self-hosted-services/README.md)
+[All skills](../README.md) | Next: [Secure Remote Access and HTTPS](../secure-remote-access/README.md)

@@ -41,7 +41,12 @@ pct exec 102 -- grep -E '^export (DOMAIN|SIGNUPS_ALLOWED)=' /etc/conf.d/vaultwar
   > vaultwarden/settings.env || echo "skipped: Vaultwarden settings"
 
 pattern="discord(app)?\.com/api/webhooks/[0-9]|cf(ut|at)_[A-Za-z0-9_-]{20}|PRIVATE KEY"
-pattern="$pattern|(password|passwd|secret|token|token_value|api_?key)[\"']?[[:space:]]*[:=][[:space:]]*[\"']?[A-Za-z0-9+/_\$-]{6}"
+pattern="$pattern|dns[[:space:]]+cloudflare[[:space:]]+[A-Za-z0-9]"
+names="[a-z_]*(password|passwd|secret|token|token_value|api_?key)|key"
+pattern="$pattern|(^|[^a-z])($names)[\"']?[[:space:]]*[:=][[:space:]]*[\"']?[^[:space:]\"'{/][^[:space:]\"']{5}"
+pattern="$pattern|(^|[^a-z])($names)[[:space:]]+[\"']?[A-Za-z0-9+/_-]{16}"
+pattern="$pattern|[$]2[abxy][$][0-9]{2}[$]|://[^/:@[:space:]]+:[^/@[:space:]]+@|bearer[[:space:]]+[A-Za-z0-9]|tskey-"
+pattern="$pattern|(^|[^a-z])(pass|pwd|credentials)[\"']?[[:space:]]*[:=][[:space:]]*[\"']?[^[:space:]\"'{/]"
 found=$(grep -rIlEi "$pattern" host guests caddy monitoring homepage vaultwarden)
 if [ -n "$found" ]; then
   echo "STOP: possible secret in these files. Do not commit:"

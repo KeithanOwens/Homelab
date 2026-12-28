@@ -33,26 +33,28 @@ My homelab: two Proxmox hosts, with self-hosted DNS filtering, a password manage
 | [Backup and recovery](backup-and-recovery/README.md) | Nightly backups, a second copy and a tested restore |
 | [Monitoring and alerting](monitoring-and-alerting/README.md) | Metrics, logs and uptime checks with Discord alerts |
 | [Linux and Proxmox troubleshooting](linux-and-proxmox-troubleshooting/README.md) | Real faults, written up as symptom, cause and fix |
-| [Config backup scripting](self-hosted-services/collect.sh) | Copies configs to a private repo and stops on a possible secret |
+| [Config backup scripting](self-hosted-services/collect.sh) | Copies configs to a private repo and stops on common password and key formats |
 
 ## Dashboard
 
 [![Grafana dashboard showing service status, CPU, memory, storage and network for both hosts](monitoring-and-alerting/grafana-overview.jpg)](monitoring-and-alerting/README.md)
 
-Both hosts and every service on one page. How it works is on the [monitoring page](monitoring-and-alerting/README.md).
+Both hosts and the main services on one page. How it works is on the [monitoring page](monitoring-and-alerting/README.md).
 
 ## Architecture
 
-Blue is networking, teal is services and hosts, purple is monitoring and management, and amber is backups. The diagrams on the other pages use the same colors.
+Blue is networking, teal is services and hosts, purple is monitoring and management, amber is backups, pink is Discord alerts, and gray is anything outside the lab. A dashed outline means planned or not set up yet. The diagrams on the other pages use the same colors.
 
 ```mermaid
 flowchart TD
     net(("Internet")) --> gw["Xfinity XB10<br/>router, DHCP, WiFi"]
-    gw --> sw["TP-Link switch"]
+    gw -->|"MoCA over coax"| sw["TP-Link switch"]
+    gw --> bee
     sw --> p710
     remote["Phone or laptop"] -.->|Tailscale| p710
     subgraph p710["ThinkStation P710: Proxmox VE"]
-        core["Pi-hole, Caddy,<br/>Vaultwarden, Homepage"]
+        proxy["Caddy"]
+        core["Pi-hole, Vaultwarden,<br/>Homepage"]
         ops["Monitoring"]
         bk["Backups"]
         pdm["Datacenter Manager"]
@@ -65,7 +67,7 @@ flowchart TD
     classDef mon fill:#6D28D9,stroke:#C4B5FD,color:#FFFFFF,rx:8,ry:8
     classDef store fill:#B45309,stroke:#FCD34D,color:#FFFFFF,rx:8,ry:8
     class net,remote net
-    class gw,sw edge
+    class gw,sw,proxy edge
     class core app
     class ops,pdm mon
     class bk store
@@ -76,7 +78,7 @@ flowchart TD
 
 ## What's next
 
-- An off-machine backup. Every backup copy is still inside one machine today.
 - Access points, managed with Omada.
-- OPNsense with VLANs, planned on a separate small box.
+- OPNsense with VLANs, planned on a separate small box. The rest of the house moves to Pi-hole then.
+- An off-machine backup. Every backup copy is still inside one machine today.
 - Home Assistant, parked until there are devices for it.

@@ -8,19 +8,20 @@ A homelab with two separate Proxmox hosts, a Lenovo P710 workstation and a Beeli
 
 ```mermaid
 flowchart LR
-    remote[Phone or laptop] -->|Tailscale| p710
+    remote[Phone or laptop] -.->|Tailscale| p710
     lan[Home devices] --> p710
     subgraph p710[P710: Proxmox VE]
         caddy[Caddy: HTTPS reverse proxy]
         apps[Vaultwarden, Homepage]
         dns[Pi-hole]
-        mon[Prometheus, Loki, Grafana, Uptime Kuma]
+        mon[Prometheus, Loki, Alloy, Grafana, Uptime Kuma]
         pbs[Proxmox Backup Server]
         pdm[Datacenter Manager]
         caddy --> apps
         caddy --> dns
         caddy --> mon
         caddy --> pbs
+        caddy --> pdm
     end
     pdm -.-> beelink[Beelink: Proxmox VE, reserved for game servers]
     mon -->|alerts| discord[Discord]
@@ -47,7 +48,7 @@ flowchart LR
 
 | Service | Type | Purpose |
 |---|---|---|
-| Pi-hole | LXC | DNS filtering |
+| Pi-hole | LXC | DNS filtering, used by the P710 so far |
 | Caddy | LXC | Reverse proxy with a wildcard certificate |
 | Vaultwarden | LXC | Password manager |
 | Uptime Kuma | LXC | Availability and certificate expiry checks |
@@ -60,17 +61,17 @@ flowchart LR
 
 ![Homepage dashboard with groups for hosts, network, monitoring, apps and links, and green status dots beside the services](homepage-dashboard.jpg)
 
-Homepage is where I start. It links to every host and service, and a green dot means the service answered its last check.
+Homepage is where I start. It links to both hosts and the main services, and a green dot means the service answered its last check.
 
 ## Design decisions
 
-- **No inbound ports needed.** Tailscale with a subnet router provides remote access. See [Remote access and HTTPS](../secure-remote-access/README.md).
+- **No inbound ports needed.** Tailscale with a subnet router provides remote access. See [Secure remote access and HTTPS](../secure-remote-access/README.md).
 - **Valid HTTPS internally.** Caddy gets a wildcard certificate through the Cloudflare DNS-01 challenge, so nothing has to be reachable from outside. The API token is scoped to one zone.
 - **Docker runs in a VM, not in LXC**, to avoid container runtime breakage from nesting.
-- **Storage by importance.** Core services sit on a ZFS mirror; replaceable guests sit on a single SSD.
-- **Backups.** Nightly to Proxmox Backup Server, plus a nightly copy to a second datastore on a separate disk. See [Backups](../backup-and-recovery/README.md).
-- **Monitoring.** Metrics, logs and alerts. See [Monitoring](../monitoring-and-alerting/README.md).
-- **Configs in Git.** [`collect.sh`](collect.sh) copies configs from the host and guests into a private repo, and stops if it finds what looks like a secret.
+- **Storage by importance.** Core services sit on a ZFS mirror (`local-zfs`), replaceable guests on a single SSD (`fast`), and backups on two more pools (`tank`, copied to `scratch`).
+- **Backups.** Nightly to Proxmox Backup Server, plus a nightly copy to a second datastore on a separate disk. See [Backup and recovery](../backup-and-recovery/README.md).
+- **Monitoring.** Metrics, logs and alerts. See [Monitoring and alerting](../monitoring-and-alerting/README.md).
+- **Configs in Git.** [`collect.sh`](collect.sh) copies configs from the P710 and its main guests into a private repo, and stops if it finds a common password or key format.
 
 ## Problems solved
 
@@ -87,4 +88,4 @@ The real configs, domain and addresses stay in a private repo. I used AI assista
 
 ---
 
-[All skills](../README.md) | Next: [Secure Remote Access and HTTPS](../secure-remote-access/README.md)
+[All skills](../README.md) | Next: [Backup and Recovery](../backup-and-recovery/README.md)
