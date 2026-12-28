@@ -1,0 +1,55 @@
+# Troubleshooting Log
+
+Problems I ran into while building the homelab, what caused them, and how I got past them. Where I am not sure of a cause, I say so.
+
+The wiring story is separate: Ethernet jacks with no signal, a telephone module in the patch box, and a splitter that was limiting MoCA speeds. It has its own page: [The problem: rental internet](../01-the-problem/internet-setup-and-solution.md).
+
+## New containers could not resolve DNS
+
+**Symptom:** Newly created containers could not resolve names.
+
+**Cause:** Likely, but not proven: they inherited the host's Tailscale resolver configuration.
+
+**Fix:** Set the nameservers explicitly when creating a container.
+
+## Vaultwarden would not build from source
+
+**Symptom:** The source build of Vaultwarden on Debian failed.
+
+**Fix:** I switched to the packaged Alpine build.
+
+## Package installs crawled on one pool
+
+**Symptom:** Installing packages was very slow on the single-SSD pool.
+
+**Cause:** `zpool iostat` pointed to slow synchronous writes.
+
+**Fix:** This is a workaround. I turned sync off on that one container's dataset for the length of the install, then set it back to inherited:
+
+```bash
+zfs set sync=disabled <dataset>
+# install packages
+zfs inherit sync <dataset>
+```
+
+**Tradeoff:** A power loss during that window could lose recent writes. I changed it on one dataset only and undid it after the install.
+
+## Two Omada containers on one IP address
+
+**Symptom:** Two Omada controller containers were using the same IP address.
+
+**Cause:** The installer had been run twice.
+
+**Fix:** I compared the container list and configs to find the duplicate. I ended up removing both, and the controller login was lost with them. I will reinstall the controller when I set up the access points.
+
+## The phone's browser shell froze during long installs
+
+**Symptom:** A shell open in my phone's browser froze partway through long installs.
+
+**Cause:** The phone suspends background tabs.
+
+**Fix:** Run `tmux` on the host.
+
+---
+
+[Back to README](../README.md) | Start over: [The problem](../01-the-problem/internet-setup-and-solution.md)

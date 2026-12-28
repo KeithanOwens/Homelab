@@ -4,23 +4,32 @@ This is what's actually running my homelab and home network right now.
 
 | Component | Role |
 |---|---|
-| Lenovo ThinkStation P710 | Proxmox host, runs all self-hosted services |
+| Lenovo ThinkStation P710 | Proxmox host, runs the core self-hosted services |
+| Beelink EQR6 | Proxmox host, reserved for game servers |
 | Xfinity XB10 Gateway | Modem/router (stock mode) |
-| TP-Link TL-SG108E | Unmanaged switch, distributes Ethernet to each room |
+| TP-Link TL-SG108E | Easy Smart switch with VLAN support (not configured yet), distributes Ethernet to each room |
 | MoCA Adapter + Amphenol MoCA 2.5 Splitters | Bridges Ethernet over coax between rooms |
 
 ---
 
 ## Lenovo ThinkStation P710
-This is the main box everything runs on. It's running **Proxmox VE** as the hypervisor, and every self-hosted service I have lives on it as its own isolated container or VM instead of being spread across separate machines:
+This is the main box my core services run on. It has 64 GB of RAM and a ZFS mirror of two SSDs for boot and core services. It's running **Proxmox VE** as the hypervisor, and each core service lives on it as its own isolated container or VM instead of being spread across separate machines:
 
-- Pi-hole
-- Vaultwarden
-- Caddy
+- Pi-hole, with extra HaGeZi blocklists
+- Caddy, with a wildcard certificate from Cloudflare DNS-01
+- Vaultwarden (packaged Alpine build)
 - Uptime Kuma
-- Prometheus / Grafana
+- Prometheus, Loki, Alloy and Grafana (native packages, no Docker)
+- Proxmox Backup Server
+- Proxmox Datacenter Manager
+- Homepage dashboard (Docker inside a Debian 13 VM)
 
 I picked this route because it lets me experiment with new services without risking anything else breaking, and it's a lot more resume-relevant than just running everything directly on one OS.
+
+## Beelink EQR6
+A Ryzen 5 6600H mini PC with 16 GB of soldered RAM and a 500 GB NVMe drive. It also runs Proxmox VE 9, but it isn't clustered with the P710. Proxmox Datacenter Manager on the P710 shows both hosts in one place.
+
+I reserved it for game servers. No game server is running on it right now. A Minecraft server managed with Crafty ran there earlier, and its world is saved.
 
 ## Xfinity XB10 Gateway
 This is the ISP-provided modem/router combo, currently running in its **normal stock mode**. It's handling routing, DHCP, and WiFi for the whole house right now.
@@ -28,9 +37,9 @@ This is the ISP-provided modem/router combo, currently running in its **normal s
 > This is a known limitation. It means the ISP's hardware is making the routing decisions instead of me, which is exactly why the next phase of this project is replacing its routing role with OPNsense.
 
 ## TP-Link TL-SG108E Switch
-An unmanaged 8-port switch that takes the Ethernet signal coming out of my MoCA adapter and fans it out to the wall jacks in each room through the patch box.
+An Easy Smart 8-port switch that supports 802.1Q VLANs. It takes the Ethernet signal coming out of my MoCA adapter and fans it out to the wall jacks in each room through the patch box. I haven't configured VLANs yet.
 
-I originally had these jacks wired into a telephone input module that couldn't pass Ethernet at all, so swapping in this switch was part of actually getting wired internet working around the apartment. Full story: [Incident Report](../01-the-problem/coax-rental-internet.md).
+I originally had these jacks wired into a telephone input module that couldn't pass Ethernet at all, so swapping in this switch was part of actually getting wired internet working around the apartment. Full story: [Incident Report](../01-the-problem/internet-setup-and-solution.md).
 
 ## MoCA Adapter + Amphenol MoCA 2.5 Splitters
 Since my router and the patch box are in different rooms, I use a **MoCA adapter** to send an Ethernet signal over the existing coax wiring instead of running new cable through the walls.
@@ -45,10 +54,13 @@ The splitters matter more than I expected here:
 ---
 
 ## Planned additions
-*Not part of the current setup yet. Coming as part of the OPNsense project:*
+*Not part of the current setup yet:*
 
-- [ ] Managed switch with VLAN support
-- [ ] USB-to-Ethernet adapter (third NIC for the ThinkStation)
-- [ ] Access points via Omada controller
+- [ ] OPNsense box: a small fanless Intel N5105 machine with four 2.5G Intel ports, running bare metal (planned, not built yet)
+- [ ] Access points via Omada controller (two TP-Link Omada PoE access points are owned but not set up; the controller will be reinstalled then)
 
 None of this is built yet. It's the next phase after everything listed above.
+
+---
+
+[Back to README](../README.md) · Next: [Network Architecture](../03-network-foundation/network-topology.md)

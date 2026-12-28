@@ -17,9 +17,13 @@ There were two separate problems stacked on top of each other:
 2. **Insertion loss on the coax side.** After replacing the telephone module with an actual switch fed by a MoCA adapter, speeds in each room still capped around 50Mbps. The splitter, while technically rated for a wide enough frequency range, wasn't MoCA-certified and had high insertion loss at the higher end of that range — the exact frequencies MoCA relies on. That loss was capping throughput even though the splitter's spec sheet looked adequate at a glance.
 
 ## The Fix
-I restructured the setup so the coax from the street feeds into Amphenol MoCA 2.5–rated splitters (certified for low insertion loss at MoCA frequencies) before reaching the patch box. From there, the MoCA adapter converts the signal to Ethernet and feeds into an uplink port on a TL-SG108E unmanaged switch. The Ethernet jacks that were previously wired into the telephone module now connect into the remaining ports on that switch, delivering Ethernet to every room.
+I restructured the setup so the coax from the street feeds into Amphenol MoCA 2.5–rated splitters (certified for low insertion loss at MoCA frequencies) before reaching the patch box. From there, the MoCA adapter converts the signal to Ethernet and feeds into an uplink port on a TL-SG108E switch. The Ethernet jacks that were previously wired into the telephone module now connect into the remaining ports on that switch, delivering Ethernet to every room.
 
 After testing, I found the upstairs jacks (Rooms 1–4) negotiate at 100BASE-TX, capping them at 100Mbps, while the downstairs jacks negotiate at full 1000BASE-T. The downstairs speed is fine for now; the upstairs cap is a separate, still-open question — likely an older cable run or a damaged/miswired pair, since Gigabit requires all four wire pairs while Fast Ethernet only needs two.
 
 ## What I'd Do Differently
 If I ran into this again, I'd start by replacing the ISP's all-in-one router/modem combo with a separate modem and my own router, placed directly in the patch box. That would let me connect the switch and every room's wiring straight into the router in one location, rather than relying on MoCA to bridge Ethernet from a router in a different room. It would also make testing and isolating individual ports much simpler from the start.
+
+---
+
+[Back to README](../README.md) · Next: [Hardware](../02-hardware/hardware-overview.md)

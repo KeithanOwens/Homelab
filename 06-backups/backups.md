@@ -1,0 +1,57 @@
+# Backups
+
+This covers how my guests (the containers and VMs) get backed up, what I've tested, and where the gap is.
+
+## What It Does
+
+- Backs up guests to Proxmox Backup Server every night at 2 AM.
+- Copies the main datastore to a second datastore on a separate disk, also nightly.
+- Backs up the backup server itself weekly to the mirrored SSDs.
+- Sends backup server job notifications to Discord.
+
+## How It Fits Together
+
+```mermaid
+flowchart LR
+    guests["Guests on the P710"] -->|nightly, 2 AM| main["Main datastore"]
+    main -->|nightly sync| second["Second datastore, separate disk"]
+    pbs["Backup server container"] -->|weekly| mirror["Mirrored SSDs"]
+    pbs -.->|job notifications| discord["Discord"]
+```
+
+**Proxmox Backup Server** runs in a container on the P710. It stores deduplicated backups.
+
+**Two datastores.** The main store and its second copy sit on their own ZFS pools. A sync job copies from the first to the second each night.
+
+**Configs** are handled separately. [`collect.sh`](../04-services/collect.sh) gathers them into a private repo and stops if it finds a possible secret.
+
+## Testing a Restore
+
+On 2026-12-24 I tested a restore with the Pi-hole container:
+
+1. Restored it as a copy under a spare ID.
+2. Took the copy's network link down.
+3. Started it and confirmed the Pi-hole service was active.
+4. Deleted the copy.
+
+I also tested the backup server's Discord alert path.
+
+## Why I Set It Up This Way
+
+**A second datastore on a separate disk.** This means the backups are not held on only one disk.
+
+**Spare ID and network link down.** The restored copy could not clash with the live Pi-hole while I checked it.
+
+**A secret check on configs.** The script stops before I commit something that looks like a password or token.
+
+## What's Still Missing
+
+**An off-machine copy.** This is the big gap. The guests, both datastores and the weekly backup of the backup server are all inside one machine. A second disk does not help if I lose the whole P710.
+
+The options I'm looking at are Backblaze B2 or a spare laptop. Neither is set up yet.
+
+**A Vaultwarden restore test.** Vaultwarden is backed up, but I haven't tested restoring it. The Pi-hole test doesn't prove that my password manager would come back.
+
+---
+
+[Back to README](../README.md) | [Next: Monitoring](../07-monitoring/monitoring.md)

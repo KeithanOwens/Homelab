@@ -1,6 +1,6 @@
 # Services
 
-A two-node Proxmox homelab built on a Lenovo P710 workstation and a Beelink mini PC, running self-hosted DNS, password management, monitoring and backups. Remote access is through Tailscale, so no service needs a port opened to the internet.
+A homelab with two separate Proxmox hosts, a Lenovo P710 workstation and a Beelink mini PC, running self-hosted DNS, password management, monitoring and backups. Remote access is through Tailscale, so no service needs a port opened to the internet.
 
 ## Architecture
 
@@ -20,7 +20,7 @@ flowchart LR
         caddy --> mon
         caddy --> pbs
     end
-    pdm --> beelink[Beelink: Proxmox VE, game server host]
+    pdm -.-> beelink[Beelink: Proxmox VE, reserved for game servers]
     mon -->|alerts| discord[Discord]
     pbs -->|alerts| discord
 ```
@@ -40,20 +40,27 @@ flowchart LR
 
 ## Design decisions
 
-- **No inbound ports needed.** Tailscale with a subnet router provides remote access.
+- **No inbound ports needed.** Tailscale with a subnet router provides remote access. See [Remote access and HTTPS](../05-remote-access-and-https/remote-access-and-https.md).
 - **Valid HTTPS internally.** Caddy gets a wildcard certificate through the Cloudflare DNS-01 challenge, so nothing has to be reachable from outside. The API token is scoped to one zone.
 - **Docker runs in a VM, not in LXC**, to avoid container runtime breakage from nesting.
 - **Storage by importance.** Core services sit on a ZFS mirror; replaceable guests sit on a single SSD.
-- **Backups.** Nightly to Proxmox Backup Server, then a nightly sync to a second datastore on a separate disk. I tested a restore by bringing a container back under a spare ID with its network link down, so it could not clash with the live one.
+- **Backups.** Nightly to Proxmox Backup Server, plus a nightly copy to a second datastore on a separate disk. See [Backups](../06-backups/backups.md).
+- **Monitoring.** Metrics, logs and alerts. See [Monitoring](../07-monitoring/monitoring.md).
 - **Configs in Git.** [`collect.sh`](collect.sh) copies configs from the host and guests into a private repo, and stops if it finds what looks like a secret.
 
 ## Problems solved
 
-- **New containers could not resolve DNS.** Setting nameservers explicitly at creation fixed it. The likely cause was the host's Tailscale resolver being inherited.
+- **New containers could not resolve DNS.** Fixed by setting nameservers explicitly at creation.
 - **A source build of Vaultwarden failed.** Switched to the packaged Alpine build.
-- **Package installs crawled on one pool.** Disk statistics pointed to slow synchronous writes on a budget SSD.
-- **A duplicate container took the same IP address.** An install script had been run twice. Comparing the container configs exposed it, and removing the duplicate cleared the conflict.
+- **Package installs crawled on one pool.** Disk statistics pointed to slow synchronous writes on a budget SSD. I turned sync off on that one container's dataset during the install, then set it back.
+- **A duplicate container took the same IP address.** An install script had been run twice. Comparing the container configs exposed it, and I removed both copies.
+
+Full write-ups are in the [troubleshooting log](../08-troubleshooting/troubleshooting-log.md).
 
 ## About this page
 
 The real configs, domain and addresses stay in a private repo. I used AI assistance for planning, scripting and documentation, and ran the build on my own hardware.
+
+---
+
+[Back to README](../README.md) · Next: [Remote access and HTTPS](../05-remote-access-and-https/remote-access-and-https.md)
