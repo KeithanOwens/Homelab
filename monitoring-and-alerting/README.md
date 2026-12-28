@@ -8,10 +8,10 @@ This page covers what each tool does, where the alerts go, and which of those al
 
 | Tool | What it does for me |
 |---|---|
-| Prometheus | Collects metrics from the host and Proxmox |
-| Alloy | Ships host logs to Loki |
+| Prometheus | Collects metrics from both hosts, Proxmox and Uptime Kuma |
+| Alloy | Ships logs from the P710 to Loki |
 | Loki | Stores those logs |
-| Grafana | Dashboards for the host and Proxmox, plus a disk alert |
+| Grafana | Dashboards for the hosts, guests and services, plus a disk alert |
 | Uptime Kuma | Watches every service and certificate expiry |
 
 Prometheus, Loki, Alloy and Grafana are installed as native packages in an LXC, without Docker. Uptime Kuma is also an LXC.
@@ -20,12 +20,14 @@ Prometheus, Loki, Alloy and Grafana are installed as native packages in an LXC, 
 
 ```mermaid
 flowchart LR
-    host["Host and Proxmox"] -->|metrics| prom["Prometheus"]
+    host["P710 and Proxmox"] -->|metrics| prom["Prometheus"]
+    bee["Beelink"] -->|metrics| prom
     host -->|host logs| alloy["Alloy"]
     alloy --> loki["Loki"]
     prom --> graf["Grafana"]
     loki --> graf
-    kuma["Uptime Kuma"] -->|checks| svc["Services and certificates"]
+    kuma["Uptime Kuma"] -->|service status| prom
+    kuma -->|checks| svc["Services and certificates"]
     graf -->|disk alert| discord["Discord"]
     kuma -->|down alerts| discord
     pve["Proxmox"] -->|warnings and errors| discord
@@ -34,12 +36,13 @@ flowchart LR
 
 ## The overview dashboard
 
-![Grafana dashboard with host CPU, memory, disk use, guests running, uptime, and graphs for each guest](grafana-overview.jpg)
+![Grafana dashboard with service status, CPU, memory and uptime for two hosts, graphs for each guest, storage use, network traffic and log volume](grafana-overview.jpg)
 
-One page with the host at the top and each guest below it, over 24 hours. Two things show up in this one:
+One page for both hosts and every service, over 24 hours. Blue is the P710 and purple is the Beelink. Green means up, and amber or red only appear when something needs attention. A few things show up in this one:
 
-- **The nightly backup.** The spike at 2 AM on the network graph is the backup job, and the backup server's CPU rises with it.
-- **The duplicate container.** Omada is listed twice because its installer had been run twice. Both lines end where I removed them. The full story is on the [troubleshooting page](../linux-and-proxmox-troubleshooting/README.md).
+- **The nightly backup.** The spike at 2 AM on the network graph is the backup job, and CPU use rises at the same time.
+- **The duplicate container.** Omada is listed twice because its installer had been run twice. Memory use drops where I removed both copies. The full story is on the [troubleshooting page](../linux-and-proxmox-troubleshooting/README.md).
+- **New data.** The service status lines are short because I had only just connected Uptime Kuma to Prometheus.
 
 The dashboard file is here if you want to import it: [homelab-overview.json](homelab-overview.json).
 

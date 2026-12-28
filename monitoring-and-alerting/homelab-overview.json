@@ -7,8 +7,9 @@
  ],
  "timezone": "browser",
  "schemaVersion": 39,
- "version": 1,
+ "version": 4,
  "editable": true,
+ "graphTooltip": 1,
  "refresh": "1m",
  "time": {
   "from": "now-24h",
@@ -17,9 +18,9 @@
  "panels": [
   {
    "id": 1,
-   "title": "CPU",
+   "title": "Services",
    "description": "",
-   "type": "gauge",
+   "type": "stat",
    "datasource": {
     "type": "prometheus",
     "uid": "prometheus"
@@ -27,35 +28,40 @@
    "gridPos": {
     "x": 0,
     "y": 0,
-    "w": 5,
-    "h": 6
+    "w": 3,
+    "h": 4
    },
    "fieldConfig": {
     "defaults": {
-     "unit": "percent",
+     "unit": "suffix: down",
      "custom": {},
      "thresholds": {
       "mode": "absolute",
       "steps": [
        {
-        "color": "green",
+        "color": "#4FB286",
         "value": null
        },
        {
-        "color": "yellow",
-        "value": 70
-       },
-       {
-        "color": "red",
-        "value": 85
+        "color": "#E5686A",
+        "value": 1
        }
       ]
      },
      "color": {
       "mode": "thresholds"
      },
-     "min": 0,
-     "max": 100
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "All up",
+         "index": 0
+        }
+       }
+      }
+     ]
     },
     "overrides": []
    },
@@ -66,6 +72,13 @@
      ],
      "fields": "",
      "values": false
+    },
+    "graphMode": "none",
+    "colorMode": "value",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 30
     }
    },
    "targets": [
@@ -75,143 +88,15 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{job=\"node\",mode=\"idle\"}[5m])))",
-     "legendFormat": ""
+     "expr": "count(max by(monitor_name) (monitor_status{job=\"kuma\"}) == 0) or vector(0)",
+     "legendFormat": "",
+     "instant": true,
+     "range": false
     }
    ]
   },
   {
    "id": 2,
-   "title": "Memory",
-   "description": "",
-   "type": "gauge",
-   "datasource": {
-    "type": "prometheus",
-    "uid": "prometheus"
-   },
-   "gridPos": {
-    "x": 5,
-    "y": 0,
-    "w": 5,
-    "h": 6
-   },
-   "fieldConfig": {
-    "defaults": {
-     "unit": "percent",
-     "custom": {},
-     "thresholds": {
-      "mode": "absolute",
-      "steps": [
-       {
-        "color": "green",
-        "value": null
-       },
-       {
-        "color": "yellow",
-        "value": 70
-       },
-       {
-        "color": "red",
-        "value": 85
-       }
-      ]
-     },
-     "color": {
-      "mode": "thresholds"
-     },
-     "min": 0,
-     "max": 100
-    },
-    "overrides": []
-   },
-   "options": {
-    "reduceOptions": {
-     "calcs": [
-      "lastNotNull"
-     ],
-     "fields": "",
-     "values": false
-    }
-   },
-   "targets": [
-    {
-     "refId": "A",
-     "datasource": {
-      "type": "prometheus",
-      "uid": "prometheus"
-     },
-     "expr": "100 * (1 - node_memory_MemAvailable_bytes{job=\"node\"} / node_memory_MemTotal_bytes{job=\"node\"})",
-     "legendFormat": ""
-    }
-   ]
-  },
-  {
-   "id": 3,
-   "title": "Fullest disk",
-   "description": "",
-   "type": "gauge",
-   "datasource": {
-    "type": "prometheus",
-    "uid": "prometheus"
-   },
-   "gridPos": {
-    "x": 10,
-    "y": 0,
-    "w": 5,
-    "h": 6
-   },
-   "fieldConfig": {
-    "defaults": {
-     "unit": "percent",
-     "custom": {},
-     "thresholds": {
-      "mode": "absolute",
-      "steps": [
-       {
-        "color": "green",
-        "value": null
-       },
-       {
-        "color": "yellow",
-        "value": 70
-       },
-       {
-        "color": "red",
-        "value": 85
-       }
-      ]
-     },
-     "color": {
-      "mode": "thresholds"
-     },
-     "min": 0,
-     "max": 100
-    },
-    "overrides": []
-   },
-   "options": {
-    "reduceOptions": {
-     "calcs": [
-      "lastNotNull"
-     ],
-     "fields": "",
-     "values": false
-    }
-   },
-   "targets": [
-    {
-     "refId": "A",
-     "datasource": {
-      "type": "prometheus",
-      "uid": "prometheus"
-     },
-     "expr": "max(100 * (1 - node_filesystem_avail_bytes{job=\"node\",fstype=~\"zfs|ext4\",mountpoint!~\"/(run|boot).*\"} / node_filesystem_size_bytes{job=\"node\",fstype=~\"zfs|ext4\",mountpoint!~\"/(run|boot).*\"}))",
-     "legendFormat": ""
-    }
-   ]
-  },
-  {
-   "id": 4,
    "title": "Guests running",
    "description": "",
    "type": "stat",
@@ -220,10 +105,10 @@
     "uid": "prometheus"
    },
    "gridPos": {
-    "x": 15,
+    "x": 3,
     "y": 0,
-    "w": 4,
-    "h": 6
+    "w": 3,
+    "h": 4
    },
    "fieldConfig": {
     "defaults": {
@@ -233,7 +118,7 @@
       "mode": "absolute",
       "steps": [
        {
-        "color": "green",
+        "color": "#8E99A8",
         "value": null
        }
       ]
@@ -252,7 +137,13 @@
      "fields": "",
      "values": false
     },
-    "graphMode": "none"
+    "graphMode": "none",
+    "colorMode": "value",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 30
+    }
    },
    "targets": [
     {
@@ -262,13 +153,15 @@
       "uid": "prometheus"
      },
      "expr": "sum(pve_up{id=~\"(lxc|qemu)/.*\"})",
-     "legendFormat": ""
+     "legendFormat": "",
+     "instant": true,
+     "range": false
     }
    ]
   },
   {
-   "id": 5,
-   "title": "Host uptime",
+   "id": 3,
+   "title": "P710 CPU",
    "description": "",
    "type": "stat",
    "datasource": {
@@ -276,10 +169,152 @@
     "uid": "prometheus"
    },
    "gridPos": {
-    "x": 19,
+    "x": 6,
     "y": 0,
-    "w": 5,
-    "h": 6
+    "w": 3,
+    "h": 4
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "custom": {},
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#6E9FFF",
+        "value": null
+       },
+       {
+        "color": "#E0A458",
+        "value": 70
+       },
+       {
+        "color": "#E5686A",
+        "value": 85
+       }
+      ]
+     },
+     "color": {
+      "mode": "thresholds"
+     },
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "graphMode": "area",
+    "colorMode": "value",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 30
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{job=\"node\",instance=\"p710\",mode=\"idle\"}[5m])))",
+     "legendFormat": ""
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "P710 memory",
+   "description": "",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 9,
+    "y": 0,
+    "w": 3,
+    "h": 4
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "custom": {},
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#6E9FFF",
+        "value": null
+       },
+       {
+        "color": "#E0A458",
+        "value": 70
+       },
+       {
+        "color": "#E5686A",
+        "value": 85
+       }
+      ]
+     },
+     "color": {
+      "mode": "thresholds"
+     },
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "graphMode": "area",
+    "colorMode": "value",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 30
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "100 * (1 - node_memory_MemAvailable_bytes{job=\"node\",instance=\"p710\"} / node_memory_MemTotal_bytes{job=\"node\",instance=\"p710\"})",
+     "legendFormat": ""
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "P710 uptime",
+   "description": "",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 3,
+    "h": 4
    },
    "fieldConfig": {
     "defaults": {
@@ -289,7 +324,7 @@
       "mode": "absolute",
       "steps": [
        {
-        "color": "green",
+        "color": "#6E9FFF",
         "value": null
        }
       ]
@@ -308,7 +343,13 @@
      "fields": "",
      "values": false
     },
-    "graphMode": "none"
+    "graphMode": "none",
+    "colorMode": "value",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 30
+    }
    },
    "targets": [
     {
@@ -317,46 +358,70 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "time() - node_boot_time_seconds{job=\"node\"}",
-     "legendFormat": ""
+     "expr": "time() - node_boot_time_seconds{job=\"node\",instance=\"p710\"}",
+     "legendFormat": "",
+     "instant": true,
+     "range": false
     }
    ]
   },
   {
    "id": 6,
-   "title": "CPU by guest",
+   "title": "Beelink CPU",
    "description": "",
-   "type": "timeseries",
+   "type": "stat",
    "datasource": {
     "type": "prometheus",
     "uid": "prometheus"
    },
    "gridPos": {
-    "x": 0,
-    "y": 6,
-    "w": 12,
-    "h": 9
+    "x": 15,
+    "y": 0,
+    "w": 3,
+    "h": 4
    },
    "fieldConfig": {
     "defaults": {
      "unit": "percent",
-     "custom": {
-      "lineWidth": 2,
-      "fillOpacity": 10,
-      "showPoints": "never"
-     }
+     "custom": {},
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#B794F6",
+        "value": null
+       },
+       {
+        "color": "#E0A458",
+        "value": 70
+       },
+       {
+        "color": "#E5686A",
+        "value": 85
+       }
+      ]
+     },
+     "color": {
+      "mode": "thresholds"
+     },
+     "decimals": 1
     },
     "overrides": []
    },
    "options": {
-    "legend": {
-     "displayMode": "list",
-     "placement": "bottom",
-     "showLegend": true
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
     },
-    "tooltip": {
-     "mode": "multi",
-     "sort": "desc"
+    "graphMode": "area",
+    "colorMode": "value",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 30
     }
    },
    "targets": [
@@ -366,13 +431,148 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "100 * pve_cpu_usage_ratio{id=~\"(lxc|qemu)/.*\"} * on(id) group_left(name) max by(id,name) (pve_guest_info)",
-     "legendFormat": "{{name}}"
+     "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{job=\"node\",instance=\"beelink\",mode=\"idle\"}[5m])))",
+     "legendFormat": ""
     }
    ]
   },
   {
    "id": 7,
+   "title": "Beelink memory",
+   "description": "",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 18,
+    "y": 0,
+    "w": 3,
+    "h": 4
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "custom": {},
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#B794F6",
+        "value": null
+       },
+       {
+        "color": "#E0A458",
+        "value": 70
+       },
+       {
+        "color": "#E5686A",
+        "value": 85
+       }
+      ]
+     },
+     "color": {
+      "mode": "thresholds"
+     },
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "graphMode": "area",
+    "colorMode": "value",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 30
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "100 * (1 - node_memory_MemAvailable_bytes{job=\"node\",instance=\"beelink\"} / node_memory_MemTotal_bytes{job=\"node\",instance=\"beelink\"})",
+     "legendFormat": ""
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Beelink uptime",
+   "description": "",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 21,
+    "y": 0,
+    "w": 3,
+    "h": 4
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dtdurations",
+     "custom": {},
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#B794F6",
+        "value": null
+       }
+      ]
+     },
+     "color": {
+      "mode": "thresholds"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "graphMode": "none",
+    "colorMode": "value",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 30
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "time() - node_boot_time_seconds{job=\"node\",instance=\"beelink\"}",
+     "legendFormat": "",
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 9,
    "title": "Memory by guest",
    "description": "",
    "type": "timeseries",
@@ -381,27 +581,174 @@
     "uid": "prometheus"
    },
    "gridPos": {
-    "x": 12,
-    "y": 6,
+    "x": 0,
+    "y": 4,
     "w": 12,
-    "h": 9
+    "h": 8
    },
    "fieldConfig": {
     "defaults": {
      "unit": "bytes",
      "custom": {
-      "lineWidth": 2,
-      "fillOpacity": 10,
-      "showPoints": "never"
+      "drawStyle": "line",
+      "lineInterpolation": "smooth",
+      "lineWidth": 1,
+      "fillOpacity": 35,
+      "gradientMode": "opacity",
+      "showPoints": "never",
+      "spanNulls": false,
+      "axisBorderShow": false,
+      "axisGridShow": true,
+      "stacking": {
+       "mode": "normal",
+       "group": "A"
+      }
      }
     },
-    "overrides": []
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "pihole"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#6E9FFF"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "caddy"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#7BC8D8"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "vaultwarden"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#8E99A8"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "uptime-kuma"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#6FCF97"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "monitoring"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#B794F6"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "pbs"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#E0A458"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "pdm"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#5C7CBA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "docker"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#4FB2B2"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "omada"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#D98BB4"
+        }
+       }
+      ]
+     }
+    ]
    },
    "options": {
     "legend": {
      "displayMode": "list",
      "placement": "bottom",
-     "showLegend": true
+     "showLegend": true,
+     "calcs": []
     },
     "tooltip": {
      "mode": "multi",
@@ -421,8 +768,8 @@
    ]
   },
   {
-   "id": 8,
-   "title": "Host network",
+   "id": 10,
+   "title": "CPU by guest",
    "description": "",
    "type": "timeseries",
    "datasource": {
@@ -430,27 +777,171 @@
     "uid": "prometheus"
    },
    "gridPos": {
-    "x": 0,
-    "y": 15,
+    "x": 12,
+    "y": 4,
     "w": 12,
     "h": 8
    },
    "fieldConfig": {
     "defaults": {
-     "unit": "bps",
+     "unit": "percent",
      "custom": {
-      "lineWidth": 2,
-      "fillOpacity": 10,
-      "showPoints": "never"
-     }
+      "drawStyle": "line",
+      "lineInterpolation": "smooth",
+      "lineWidth": 1.5,
+      "fillOpacity": 15,
+      "gradientMode": "opacity",
+      "showPoints": "never",
+      "spanNulls": false,
+      "axisBorderShow": false,
+      "axisGridShow": true
+     },
+     "min": 0
     },
-    "overrides": []
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "pihole"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#6E9FFF"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "caddy"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#7BC8D8"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "vaultwarden"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#8E99A8"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "uptime-kuma"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#6FCF97"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "monitoring"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#B794F6"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "pbs"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#E0A458"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "pdm"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#5C7CBA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "docker"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#4FB2B2"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "omada"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#D98BB4"
+        }
+       }
+      ]
+     }
+    ]
    },
    "options": {
     "legend": {
      "displayMode": "list",
      "placement": "bottom",
-     "showLegend": true
+     "showLegend": true,
+     "calcs": []
     },
     "tooltip": {
      "mode": "multi",
@@ -464,7 +955,297 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "rate(node_network_receive_bytes_total{job=\"node\",device=\"vmbr0\"}[5m]) * 8",
+     "expr": "100 * pve_cpu_usage_ratio{id=~\"(lxc|qemu)/.*\"} * on(id) group_left(name) max by(id,name) (pve_guest_info)",
+     "legendFormat": "{{name}}"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "Service status",
+   "description": "From Uptime Kuma",
+   "type": "state-timeline",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 12,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "fillOpacity": 60,
+      "lineWidth": 0
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#E5686A",
+        "value": null
+       },
+       {
+        "color": "#4FB286",
+        "value": 1
+       },
+       {
+        "color": "#E0A458",
+        "value": 2
+       },
+       {
+        "color": "#8E99A8",
+        "value": 3
+       }
+      ]
+     },
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "Down",
+         "index": 0
+        },
+        "1": {
+         "text": "Up",
+         "index": 1
+        },
+        "2": {
+         "text": "Pending",
+         "index": 2
+        },
+        "3": {
+         "text": "Paused",
+         "index": 3
+        }
+       }
+      }
+     ]
+    },
+    "overrides": []
+   },
+   "options": {
+    "showValue": "never",
+    "rowHeight": 0.28,
+    "mergeValues": true,
+    "alignValue": "left",
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "single",
+     "sort": "none"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "max by(monitor_name) (monitor_status{job=\"kuma\"})",
+     "legendFormat": "{{monitor_name}}"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "title": "Storage used",
+   "description": "",
+   "type": "bargauge",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 12,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "custom": {},
+     "min": 0,
+     "max": 100,
+     "decimals": 1,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#6E9FFF",
+        "value": null
+       },
+       {
+        "color": "#E0A458",
+        "value": 70
+       },
+       {
+        "color": "#E5686A",
+        "value": 85
+       }
+      ]
+     },
+     "color": {
+      "mode": "thresholds"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "pbs-main"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "backups"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "horizontal",
+    "displayMode": "gradient",
+    "showUnfilled": true,
+    "valueMode": "text",
+    "namePlacement": "left",
+    "sizing": "manual",
+    "maxVizHeight": 20,
+    "minVizHeight": 16,
+    "minVizWidth": 8,
+    "text": {
+     "valueSize": 13
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "label_replace(100 * pve_disk_usage_bytes{id=~\"storage/.*\",id!~\".*/local\"} / pve_disk_size_bytes{id=~\"storage/.*\",id!~\".*/local\"}, \"storage\", \"$1\", \"id\", \"storage/[^/]+/(.*)\")",
+     "legendFormat": "{{storage}}",
+     "instant": true,
+     "range": false
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "max(100 * (1 - node_filesystem_avail_bytes{job=\"node\",instance=\"beelink\",fstype=~\"zfs|ext4\",mountpoint!~\"/(run|boot).*\"} / node_filesystem_size_bytes{job=\"node\",instance=\"beelink\",fstype=~\"zfs|ext4\",mountpoint!~\"/(run|boot).*\"}))",
+     "legendFormat": "beelink",
+     "instant": true,
+     "range": false
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "title": "P710 network",
+   "description": "",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 20,
+    "w": 12,
+    "h": 6
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bps",
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "smooth",
+      "lineWidth": 1.5,
+      "fillOpacity": 20,
+      "gradientMode": "opacity",
+      "showPoints": "never",
+      "spanNulls": false,
+      "axisBorderShow": false,
+      "axisGridShow": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "in"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#6E9FFF"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "out"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#B794F6"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true,
+     "calcs": []
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "rate(node_network_receive_bytes_total{job=\"node\",instance=\"p710\",device=\"vmbr0\"}[5m]) * 8",
      "legendFormat": "in"
     },
     {
@@ -473,14 +1254,14 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "rate(node_network_transmit_bytes_total{job=\"node\",device=\"vmbr0\"}[5m]) * 8",
+     "expr": "rate(node_network_transmit_bytes_total{job=\"node\",instance=\"p710\",device=\"vmbr0\"}[5m]) * 8",
      "legendFormat": "out"
     }
    ]
   },
   {
-   "id": 9,
-   "title": "Host log lines per 5 minutes",
+   "id": 14,
+   "title": "P710 log lines",
    "description": "",
    "type": "timeseries",
    "datasource": {
@@ -489,17 +1270,28 @@
    },
    "gridPos": {
     "x": 12,
-    "y": 15,
+    "y": 20,
     "w": 12,
-    "h": 8
+    "h": 6
    },
    "fieldConfig": {
     "defaults": {
      "unit": "short",
      "custom": {
-      "lineWidth": 2,
-      "fillOpacity": 10,
-      "showPoints": "never"
+      "drawStyle": "bars",
+      "lineInterpolation": "smooth",
+      "lineWidth": 0,
+      "fillOpacity": 60,
+      "gradientMode": "none",
+      "showPoints": "never",
+      "spanNulls": false,
+      "axisBorderShow": false,
+      "axisGridShow": true,
+      "barAlignment": 0
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#8E99A8"
      }
     },
     "overrides": []
@@ -508,11 +1300,11 @@
     "legend": {
      "displayMode": "list",
      "placement": "bottom",
-     "showLegend": true
+     "showLegend": false
     },
     "tooltip": {
      "mode": "multi",
-     "sort": "desc"
+     "sort": "none"
     }
    },
    "targets": [
@@ -522,10 +1314,11 @@
       "type": "loki",
       "uid": "loki"
      },
-     "expr": "sum(count_over_time({host=\"p710\"}[5m]))",
+     "expr": "sum(count_over_time({host=\"p710\"}[$__interval]))",
      "legendFormat": "lines"
     }
-   ]
+   ],
+   "interval": "15m"
   }
  ]
 }
