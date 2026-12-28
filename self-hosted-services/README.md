@@ -40,6 +40,12 @@ flowchart LR
 | Homepage | Docker in a VM | Dashboard |
 | Proxmox Datacenter Manager | LXC | One view of both hosts |
 
+## The dashboard
+
+![Homepage dashboard with groups for hosts, network, monitoring, apps and links, and green status dots beside the services](homepage-dashboard.jpg)
+
+Homepage is where I start. It links to every host and service, and a green dot means the service answered its last check.
+
 ## Design decisions
 
 - **No inbound ports needed.** Tailscale with a subnet router provides remote access. See [Remote access and HTTPS](../secure-remote-access/README.md).
