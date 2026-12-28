@@ -20,6 +20,14 @@ flowchart LR
     home["Devices at home"] --> caddy
     caddy --> services["Services, one hostname each"]
     caddy -.->|DNS-01 challenge| cf["Cloudflare DNS"]
+
+    classDef net fill:#475569,stroke:#94A3B8,color:#FFFFFF,rx:8,ry:8
+    classDef edge fill:#1D4ED8,stroke:#93C5FD,color:#FFFFFF,rx:8,ry:8
+    classDef app fill:#0F766E,stroke:#5EEAD4,color:#FFFFFF,rx:8,ry:8
+    class away,home,cf net
+    class router,caddy edge
+    class services app
+    linkStyle default stroke:#8B949E,stroke-width:1.5px
 ```
 
 **Tailscale** runs on the P710 as a subnet router for the home LAN. When I'm away, my traffic comes in through Tailscale and can reach the LAN from there.

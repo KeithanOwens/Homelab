@@ -35,7 +35,15 @@ My homelab: two Proxmox hosts, with self-hosted DNS filtering, a password manage
 | [Linux and Proxmox troubleshooting](linux-and-proxmox-troubleshooting/README.md) | Real faults, written up as symptom, cause and fix |
 | [Config backup scripting](self-hosted-services/collect.sh) | Copies configs to a private repo and stops on a possible secret |
 
+## Dashboard
+
+[![Grafana dashboard showing service status, CPU, memory, storage and network for both hosts](monitoring-and-alerting/grafana-overview.jpg)](monitoring-and-alerting/README.md)
+
+Both hosts and every service on one page. How it works is on the [monitoring page](monitoring-and-alerting/README.md).
+
 ## Architecture
+
+Blue is networking, teal is services and hosts, purple is monitoring and management, and amber is backups. The diagrams on the other pages use the same colors.
 
 ```mermaid
 flowchart TD
@@ -45,10 +53,25 @@ flowchart TD
     remote["Phone or laptop"] -.->|Tailscale| p710
     subgraph p710["ThinkStation P710: Proxmox VE"]
         core["Pi-hole, Caddy,<br/>Vaultwarden, Homepage"]
-        ops["Monitoring and backups"]
+        ops["Monitoring"]
+        bk["Backups"]
         pdm["Datacenter Manager"]
     end
-    pdm -.->|"shown in one view"| bee["Beelink mini PC: Proxmox VE<br/>reserved for game servers"]
+    pdm -.->|"shown in one view"| bee["Beelink: Proxmox VE<br/>reserved for game servers"]
+
+    classDef net fill:#475569,stroke:#94A3B8,color:#FFFFFF,rx:8,ry:8
+    classDef edge fill:#1D4ED8,stroke:#93C5FD,color:#FFFFFF,rx:8,ry:8
+    classDef app fill:#0F766E,stroke:#5EEAD4,color:#FFFFFF,rx:8,ry:8
+    classDef mon fill:#6D28D9,stroke:#C4B5FD,color:#FFFFFF,rx:8,ry:8
+    classDef store fill:#B45309,stroke:#FCD34D,color:#FFFFFF,rx:8,ry:8
+    class net,remote net
+    class gw,sw edge
+    class core app
+    class ops,pdm mon
+    class bk store
+    class bee app
+    style p710 fill:#64748B1F,stroke:#64748B,rx:10,ry:10
+    linkStyle default stroke:#8B949E,stroke-width:1.5px
 ```
 
 ## What's next

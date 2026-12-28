@@ -32,6 +32,17 @@ flowchart LR
     kuma -->|down alerts| discord
     pve["Proxmox"] -->|warnings and errors| discord
     pbs["Backup Server"] -->|job notifications| discord
+
+    classDef app fill:#0F766E,stroke:#5EEAD4,color:#FFFFFF,rx:8,ry:8
+    classDef mon fill:#6D28D9,stroke:#C4B5FD,color:#FFFFFF,rx:8,ry:8
+    classDef store fill:#B45309,stroke:#FCD34D,color:#FFFFFF,rx:8,ry:8
+    classDef alert fill:#BE185D,stroke:#F9A8D4,color:#FFFFFF,rx:8,ry:8
+    class host,bee,pve app
+    class prom,alloy,loki,graf,kuma mon
+    class svc app
+    class pbs store
+    class discord alert
+    linkStyle default stroke:#8B949E,stroke-width:1.5px
 ```
 
 ## The overview dashboard

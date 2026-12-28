@@ -25,6 +25,22 @@ flowchart LR
     pdm -.-> beelink[Beelink: Proxmox VE, reserved for game servers]
     mon -->|alerts| discord[Discord]
     pbs -->|alerts| discord
+
+    classDef net fill:#475569,stroke:#94A3B8,color:#FFFFFF,rx:8,ry:8
+    classDef edge fill:#1D4ED8,stroke:#93C5FD,color:#FFFFFF,rx:8,ry:8
+    classDef app fill:#0F766E,stroke:#5EEAD4,color:#FFFFFF,rx:8,ry:8
+    classDef mon fill:#6D28D9,stroke:#C4B5FD,color:#FFFFFF,rx:8,ry:8
+    classDef store fill:#B45309,stroke:#FCD34D,color:#FFFFFF,rx:8,ry:8
+    classDef alert fill:#BE185D,stroke:#F9A8D4,color:#FFFFFF,rx:8,ry:8
+    class remote,lan net
+    class caddy edge
+    class apps,dns app
+    class mon,pdm mon
+    class pbs store
+    class discord alert
+    class beelink app
+    style p710 fill:#64748B1F,stroke:#64748B,rx:10,ry:10
+    linkStyle default stroke:#8B949E,stroke-width:1.5px
 ```
 
 ## Services

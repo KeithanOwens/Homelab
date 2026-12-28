@@ -19,6 +19,14 @@ flowchart LR
     main -->|nightly sync| second["Second datastore, separate disk"]
     pbs["Backup server container"] -->|weekly| mirror["Mirrored SSDs"]
     pbs -.->|job notifications| discord["Discord"]
+
+    classDef app fill:#0F766E,stroke:#5EEAD4,color:#FFFFFF,rx:8,ry:8
+    classDef store fill:#B45309,stroke:#FCD34D,color:#FFFFFF,rx:8,ry:8
+    classDef alert fill:#BE185D,stroke:#F9A8D4,color:#FFFFFF,rx:8,ry:8
+    class guests app
+    class main,second,mirror,pbs store
+    class discord alert
+    linkStyle default stroke:#8B949E,stroke-width:1.5px
 ```
 
 **Proxmox Backup Server** runs in a container on the P710. It stores deduplicated backups.

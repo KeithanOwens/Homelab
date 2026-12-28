@@ -34,6 +34,10 @@ Alloy, Grafana"]
 (remote VPN access, subnet router)"]
 
         CADDY --> VAULT
+        TAILSCALE ~~~ PIHOLE
+        PIHOLE ~~~ PBS
+        UPTIME ~~~ MON
+        MON ~~~ PDM
     end
 
     subgraph BEE["Proxmox Host - Beelink EQR6"]
@@ -51,6 +55,21 @@ Alloy, Grafana"]
     XB10 -.WiFi.-> CLIENT
     SWITCH --> CLIENT
     REMOTE["Phone or laptop, away from home"] -.encrypted remote access.-> TAILSCALE
+
+    classDef net fill:#475569,stroke:#94A3B8,color:#FFFFFF,rx:8,ry:8
+    classDef edge fill:#1D4ED8,stroke:#93C5FD,color:#FFFFFF,rx:8,ry:8
+    classDef app fill:#0F766E,stroke:#5EEAD4,color:#FFFFFF,rx:8,ry:8
+    classDef mon fill:#6D28D9,stroke:#C4B5FD,color:#FFFFFF,rx:8,ry:8
+    classDef store fill:#B45309,stroke:#FCD34D,color:#FFFFFF,rx:8,ry:8
+    class ISP,CLIENT,REMOTE net
+    class XB10,SWITCH,TAILSCALE,CADDY edge
+    class PIHOLE,VAULT,GAME app
+    class UPTIME,MON,PDM mon
+    class PBS store
+    style HOST fill:#64748B1F,stroke:#64748B,rx:10,ry:10
+    style BEE fill:#64748B1F,stroke:#64748B,rx:10,ry:10
+    linkStyle default stroke:#8B949E,stroke-width:1.5px
+    linkStyle 1,2,3,4 stroke:none,stroke-width:0px
 ```
 
 ### What's running and why I set it up this way
@@ -95,6 +114,16 @@ Intel N5105, four 2.5G ports"]
     SWITCH --> APS
     APS --> CLIENT
     SWITCH --> CLIENT
+
+    classDef net fill:#475569,stroke:#94A3B8,color:#FFFFFF,rx:8,ry:8
+    classDef edge fill:#1D4ED8,stroke:#93C5FD,color:#FFFFFF,rx:8,ry:8
+    classDef app fill:#0F766E,stroke:#5EEAD4,color:#FFFFFF,rx:8,ry:8
+    classDef planned stroke-dasharray:5 4,stroke-width:2px
+    class ISP,CLIENT net
+    class XB10,OPN,SWITCH,APS edge
+    class P710 app
+    class XB10,OPN,APS planned
+    linkStyle default stroke:#8B949E,stroke-width:1.5px
 ```
 
 ### The plan and why I want to do it
