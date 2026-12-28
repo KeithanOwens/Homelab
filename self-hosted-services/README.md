@@ -84,7 +84,7 @@ Full write-ups are on the [Linux and Proxmox troubleshooting](../linux-and-proxm
 
 ## About this page
 
-The real configs, domain and addresses stay in a private repo. I used AI assistance for planning, scripting and documentation, and ran the build on my own hardware.
+The real configs and internal addresses stay in a private repo. I used AI assistance for planning, scripting and documentation, and ran the build on my own hardware.
 
 ---
 

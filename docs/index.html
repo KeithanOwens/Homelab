@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit's homelab</title>
+<meta name="description" content="Two Proxmox hosts with self-hosted DNS filtering, a password manager, HTTPS, monitoring and backups. How I built it, what broke, and what I tested.">
+<meta property="og:title" content="Kit's homelab">
+<meta property="og:description" content="Two Proxmox hosts, documented: how I built it, what broke, and what I tested.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cloudscapelab.com/">
+<meta property="og:image" content="https://cloudscapelab.com/dashboard.jpg">
+<meta name="theme-color" content="#10131b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <nav aria-label="Main">
+    <a class="brand" href="#top">cloudscapelab</a>
+    <div>
+      <a href="#work">Write-ups</a>
+      <a href="#tested">Tested</a>
+      <a href="https://github.com/KeithanOwens/homelab">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div>
+    <h1>I'm Kit. I run a homelab and write down how it works.</h1>
+    <p class="lead">A Proxmox server at home runs my DNS filtering, password manager, HTTPS, monitoring and backups, and a second one is set aside for game servers. I built it to get better at networking and servers, starting with the wiring in the walls.</p>
+    <p class="actions"><a class="button" href="#work">Read the write-ups</a> <a href="https://github.com/KeithanOwens/homelab">View the repo on GitHub</a></p>
+  </div>
+  <svg class="rack" viewBox="0 0 560 560" role="img" aria-labelledby="rt rd">
+    <title id="rt">Drawing of the homelab</title>
+    <desc id="rd">The internet reaches an Xfinity XB10 router. The router feeds a Beelink mini PC directly, and a switch over coax. The switch feeds a ThinkStation P710 that runs eight services.</desc>
+    <defs>
+      <linearGradient id="case" x1="0" x2="1"><stop offset="0" stop-color="#2b3347"/><stop offset="1" stop-color="#1b2130"/></linearGradient>
+      <linearGradient id="pale" x1="0" x2="1"><stop offset="0" stop-color="#dfe5f2"/><stop offset="1" stop-color="#a9b4cb"/></linearGradient>
+    </defs>
+    <g class="wire">
+      <path d="M100 92V130"/>
+      <path class="coax" d="M100 256V336"/>
+      <path d="M134 210H400V160"/>
+      <path d="M160 376H240"/>
+    </g>
+    <g class="flow">
+      <path d="M100 92V130"/><path d="M100 256V336"/><path d="M134 210H400V160"/><path d="M160 376H240"/>
+    </g>
+    <!-- internet -->
+    <circle cx="100" cy="56" r="36" fill="#1f2738" stroke="#6E9FFF" stroke-width="2"/>
+    <path d="M64 56h72M100 20c-22 22-22 50 0 72M100 20c22 22 22 50 0 72" fill="none" stroke="#6E9FFF" stroke-width="2"/>
+    <text x="148" y="62">Internet</text>
+    <!-- router -->
+    <rect x="66" y="130" width="68" height="126" rx="12" fill="url(#pale)"/>
+    <rect x="116" y="130" width="18" height="126" rx="9" fill="#8490ab" opacity=".55"/>
+    <rect x="86" y="142" width="22" height="4" rx="2" fill="#6E9FFF"/>
+    <text x="148" y="238">XB10 router</text>
+    <text class="s" x="116" y="302">Coax</text>
+    <!-- beelink -->
+    <rect x="336" y="66" width="128" height="94" rx="12" fill="url(#case)" stroke="#B794F6" stroke-width="2"/>
+    <circle cx="438" cy="136" r="6" fill="#B794F6"/>
+    <rect x="356" y="128" width="20" height="8" rx="2" fill="#0d1018"/><rect x="384" y="128" width="20" height="8" rx="2" fill="#0d1018"/>
+    <path d="M356 86h88M356 97h88M356 108h88" stroke="#0d1018" stroke-width="4" stroke-linecap="round"/>
+    <text x="336" y="46">Beelink mini PC</text>
+    <!-- switch -->
+    <rect x="40" y="336" width="120" height="80" rx="8" fill="url(#case)" stroke="#6E9FFF" stroke-width="2"/>
+    <g fill="#0d1018"><rect x="52" y="364" width="18" height="16" rx="2"/><rect x="78" y="364" width="18" height="16" rx="2"/><rect x="104" y="364" width="18" height="16" rx="2"/><rect x="130" y="364" width="18" height="16" rx="2"/><rect x="52" y="388" width="18" height="16" rx="2"/><rect x="78" y="388" width="18" height="16" rx="2"/><rect x="104" y="388" width="18" height="16" rx="2"/><rect x="130" y="388" width="18" height="16" rx="2"/></g>
+    <g fill="#6E9FFF"><circle cx="61" cy="352" r="3"/><circle cx="87" cy="352" r="3"/><circle cx="139" cy="352" r="3"/></g>
+    <text x="40" y="446">Switch</text>
+    <!-- P710 -->
+    <rect x="240" y="256" width="296" height="288" rx="14" fill="url(#case)" stroke="#6E9FFF" stroke-width="2"/>
+    <text x="262" y="292">ThinkStation P710</text>
+    <g id="bays"></g>
+  </svg>
+</section>
+
+<section class="band story">
+  <h2>It started with dead Ethernet jacks</h2>
+  <p>Every room in the apartment had an Ethernet jack, and none of them worked. The cables ran into a telephone module in the patch box. I replaced it with a switch fed over the coax, then found a splitter that was choking the link.</p>
+  <ol class="speed">
+    <li><span>Telephone module in the patch box</span><b>No signal</b><i style="--w:0%"></i></li>
+    <li><span>Switch and MoCA adapter</span><b>About 50 Mbps</b><i style="--w:5%"></i></li>
+    <li><span>MoCA-rated splitters</span><b>About 1000 Mbps</b><i style="--w:100%"></i></li>
+  </ol>
+  <p class="note">Still open: the upstairs jacks link at 100 Mbps, most likely from a damaged or miswired pair. <a href="https://github.com/KeithanOwens/homelab/blob/main/network-cabling-and-diagnostics/README.md">Read how I traced it</a></p>
+</section>
+
+<section class="band dash">
+  <h2>Both hosts on one dashboard</h2>
+  <p>Prometheus collects the metrics, Loki keeps the logs and Grafana draws them. Alerts go to Discord. The spike at 2 AM is the nightly backup.</p>
+  <a href="dashboard.jpg"><img src="dashboard.jpg" width="1604" height="798" loading="lazy" alt="Grafana dashboard with service status, CPU, memory and uptime for two hosts, graphs for each guest, storage use, network traffic and log lines"></a>
+  <p class="note">Screenshot from December 28, 2026. <a href="https://github.com/KeithanOwens/homelab/blob/main/monitoring-and-alerting/README.md">How the monitoring works</a></p>
+</section>
+
+<section class="band" id="work">
+  <h2>Write-ups</h2>
+  <div class="cols" id="list"></div>
+  <noscript><p><a href="https://github.com/KeithanOwens/homelab">All write-ups are on GitHub.</a></p></noscript>
+</section>
+
+<section class="band tested" id="tested">
+  <div>
+    <h2>What I've tested, and what I haven't</h2>
+    <p>A configured backup and a working backup are different things, so I keep them apart.</p>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Tested</h3>
+      <ul class="yes">
+        <li>Restoring the Pi-hole container from backup</li>
+        <li>Uptime Kuma alerts to Discord</li>
+        <li>Proxmox alerts to Discord</li>
+        <li>Backup Server alerts to Discord</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Not yet</h3>
+      <ul class="no">
+        <li>Restoring the password manager</li>
+        <li>The Grafana disk alert</li>
+        <li>A backup copy outside the main machine</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band next">
+  <h2>What's next</h2>
+  <ol>
+    <li><b>Access points</b><span>Two Omada access points, managed from one controller.</span></li>
+    <li><b>OPNsense and VLANs</b><span>My own router on a small separate box, in place of the ISP's.</span></li>
+    <li><b>Off-machine backup</b><span>Every backup copy is inside one machine today.</span></li>
+  </ol>
+</section>
+</main>
+
+<footer class="band">
+  <p><b>Kit</b><br>The write-ups, dashboard file and scripts are all in the repo.</p>
+  <a class="button" href="https://github.com/KeithanOwens/homelab">github.com/KeithanOwens/homelab</a>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
