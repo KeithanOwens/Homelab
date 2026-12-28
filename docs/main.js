@@ -8,10 +8,10 @@
     ['Loki', 'mon'], ['Backups', 'store'],
   ];
   document.getElementById('bays').innerHTML = bays.map(([name, kind], i) => {
-    const x = 258 + (i % 2) * 132, y = 310 + Math.floor(i / 2) * 56;
-    return `<rect x="${x}" y="${y}" width="126" height="48" rx="6" fill="#0d1018"/>
-      <rect class="${kind}" x="${x}" y="${y + 12}" width="4" height="24" rx="2"/>
-      <text class="s" x="${x + 13}" y="${y + 30}">${name}</text>`;
+    const x = 258 + (i % 2) * 132, y = 310 + Math.floor(i / 2) * 68;
+    return `<g class="part" data-part="${name}" role="button" tabindex="0" aria-label="${name}"><rect class="tile" x="${x}" y="${y}" width="126" height="60" rx="6" fill="#0d1018"/>
+      <rect class="${kind}" x="${x}" y="${y + 18}" width="4" height="24" rx="2"/>
+      <text class="s" x="${x + 13}" y="${y + 36}">${name}</text></g>`;
   }).join('');
 
   const groups = [
