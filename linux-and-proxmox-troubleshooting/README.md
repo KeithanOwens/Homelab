@@ -1,8 +1,10 @@
-# Troubleshooting Log
+# Linux and Proxmox Troubleshooting
+
+**Skills:** troubleshooting DNS, slow storage, container builds and IP conflicts
 
 Problems I ran into while building the homelab, what caused them, and how I got past them. Where I am not sure of a cause, I say so.
 
-The wiring story is separate: Ethernet jacks with no signal, a telephone module in the patch box, and a splitter that was limiting MoCA speeds. It has its own page: [The problem: rental internet](../01-the-problem/internet-setup-and-solution.md).
+The wiring story is separate: Ethernet jacks with no signal, a telephone module in the patch box, and a splitter that was limiting MoCA speeds. It has its own page: [Network cabling and diagnostics](../network-cabling-and-diagnostics/README.md).
 
 ## New containers could not resolve DNS
 
@@ -52,4 +54,4 @@ zfs inherit sync <dataset>
 
 ---
 
-[Back to README](../README.md) | Start over: [The problem](../01-the-problem/internet-setup-and-solution.md)
+[All skills](../README.md) | Next: [Network Cabling and Diagnostics](../network-cabling-and-diagnostics/README.md)

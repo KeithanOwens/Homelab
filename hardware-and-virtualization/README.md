@@ -1,4 +1,6 @@
-# Hardware
+# Hardware and Virtualization
+
+**Skills:** Proxmox VE, choosing and assigning hardware, containers and VMs
 
 This is what's actually running my homelab and home network right now.
 
@@ -39,7 +41,7 @@ This is the ISP-provided modem/router combo, currently running in its **normal s
 ## TP-Link TL-SG108E Switch
 An Easy Smart 8-port switch that supports 802.1Q VLANs. It takes the Ethernet signal coming out of my MoCA adapter and fans it out to the wall jacks in each room through the patch box. I haven't configured VLANs yet.
 
-I originally had these jacks wired into a telephone input module that couldn't pass Ethernet at all, so swapping in this switch was part of actually getting wired internet working around the apartment. Full story: [Incident Report](../01-the-problem/internet-setup-and-solution.md).
+I originally had these jacks wired into a telephone input module that couldn't pass Ethernet at all, so swapping in this switch was part of actually getting wired internet working around the apartment. Full story: [Network cabling and diagnostics](../network-cabling-and-diagnostics/README.md).
 
 ## MoCA Adapter + Amphenol MoCA 2.5 Splitters
 Since my router and the patch box are in different rooms, I use a **MoCA adapter** to send an Ethernet signal over the existing coax wiring instead of running new cable through the walls.
@@ -63,4 +65,4 @@ None of this is built yet. It's the next phase after everything listed above.
 
 ---
 
-[Back to README](../README.md) · Next: [Network Architecture](../03-network-foundation/network-topology.md)
+[All skills](../README.md) | Next: [Network Design](../network-design/README.md)

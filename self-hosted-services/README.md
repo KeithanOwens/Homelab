@@ -1,4 +1,6 @@
-# Services
+# Self-Hosted Services
+
+**Skills:** LXC containers, Docker in a VM, DNS filtering, reverse proxy, ZFS storage
 
 A homelab with two separate Proxmox hosts, a Lenovo P710 workstation and a Beelink mini PC, running self-hosted DNS, password management, monitoring and backups. Remote access is through Tailscale, so no service needs a port opened to the internet.
 
@@ -40,12 +42,12 @@ flowchart LR
 
 ## Design decisions
 
-- **No inbound ports needed.** Tailscale with a subnet router provides remote access. See [Remote access and HTTPS](../05-remote-access-and-https/remote-access-and-https.md).
+- **No inbound ports needed.** Tailscale with a subnet router provides remote access. See [Remote access and HTTPS](../secure-remote-access/README.md).
 - **Valid HTTPS internally.** Caddy gets a wildcard certificate through the Cloudflare DNS-01 challenge, so nothing has to be reachable from outside. The API token is scoped to one zone.
 - **Docker runs in a VM, not in LXC**, to avoid container runtime breakage from nesting.
 - **Storage by importance.** Core services sit on a ZFS mirror; replaceable guests sit on a single SSD.
-- **Backups.** Nightly to Proxmox Backup Server, plus a nightly copy to a second datastore on a separate disk. See [Backups](../06-backups/backups.md).
-- **Monitoring.** Metrics, logs and alerts. See [Monitoring](../07-monitoring/monitoring.md).
+- **Backups.** Nightly to Proxmox Backup Server, plus a nightly copy to a second datastore on a separate disk. See [Backups](../backup-and-recovery/README.md).
+- **Monitoring.** Metrics, logs and alerts. See [Monitoring](../monitoring-and-alerting/README.md).
 - **Configs in Git.** [`collect.sh`](collect.sh) copies configs from the host and guests into a private repo, and stops if it finds what looks like a secret.
 
 ## Problems solved
@@ -55,7 +57,7 @@ flowchart LR
 - **Package installs crawled on one pool.** Disk statistics pointed to slow synchronous writes on a budget SSD. I turned sync off on that one container's dataset during the install, then set it back.
 - **A duplicate container took the same IP address.** An install script had been run twice. Comparing the container configs exposed it, and I removed both copies.
 
-Full write-ups are in the [troubleshooting log](../08-troubleshooting/troubleshooting-log.md).
+Full write-ups are on the [Linux and Proxmox troubleshooting](../linux-and-proxmox-troubleshooting/README.md) page.
 
 ## About this page
 
@@ -63,4 +65,4 @@ The real configs, domain and addresses stay in a private repo. I used AI assista
 
 ---
 
-[Back to README](../README.md) · Next: [Remote access and HTTPS](../05-remote-access-and-https/remote-access-and-https.md)
+[All skills](../README.md) | Next: [Secure Remote Access and HTTPS](../secure-remote-access/README.md)

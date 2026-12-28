@@ -1,4 +1,6 @@
-# Monitoring
+# Monitoring and Alerting
+
+**Skills:** Prometheus, Grafana, Loki, uptime checks, Discord alerts
 
 This page covers what each tool does, where the alerts go, and which of those alert paths I have tested.
 
@@ -52,8 +54,8 @@ A configured alert and a working alert are not the same thing, so I am listing t
 | Backup Server to Discord | Yes |
 | Grafana disk rule to Discord | Not yet |
 
-Details of the nightly backups and sync, including what they do not protect against yet, are on the [backups page](../06-backups/backups.md).
+Details of the nightly backups and sync, including what they do not protect against yet, are on the [backups page](../backup-and-recovery/README.md).
 
 ---
 
-[Back to README](../README.md) | Next: [Troubleshooting log](../08-troubleshooting/troubleshooting-log.md)
+[All skills](../README.md) | Next: [Linux and Proxmox Troubleshooting](../linux-and-proxmox-troubleshooting/README.md)

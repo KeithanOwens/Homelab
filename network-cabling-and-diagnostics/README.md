@@ -1,4 +1,6 @@
-# The Problem: Rental Internet & Physical Layer
+# Network Cabling and Diagnostics
+
+**Skills:** tracing in-wall wiring, isolating faults, MoCA over coax, reading link speeds
 
 ## The Situation
 When I moved into the apartment, every room had both a coax outlet and a Cat5e+ Ethernet jack. After setting up the ISP router using the coax connection, I tested the Ethernet jacks in every room (Bedrooms 1–4, Kitchen, Living Room) and found no signal coming through any of them. A patch box in the master bedroom is where all the coax and Ethernet lines from every room terminate.
@@ -26,4 +28,4 @@ If I ran into this again, I'd start by replacing the ISP's all-in-one router/mod
 
 ---
 
-[Back to README](../README.md) · Next: [Hardware](../02-hardware/hardware-overview.md)
+[All skills](../README.md) | Next: [Hardware and Virtualization](../hardware-and-virtualization/README.md)

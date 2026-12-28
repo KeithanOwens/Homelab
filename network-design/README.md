@@ -1,4 +1,6 @@
-# Homelab Network Architecture
+# Network Design
+
+**Skills:** documenting a network, planning a router migration, planning VLANs
 
 This covers how my home network is actually set up right now, plus what I'm planning to build next. I wanted to keep these separate so this doc always reflects what's actually running, not just what I've researched or started planning.
 
@@ -110,4 +112,4 @@ The TL-SG108E is an Easy Smart switch that supports 802.1Q VLANs. VLANs would le
 
 ---
 
-[Back to README](../README.md) · Next: [Services](../04-services/services-overview.md)
+[All skills](../README.md) | Next: [Self-Hosted Services](../self-hosted-services/README.md)

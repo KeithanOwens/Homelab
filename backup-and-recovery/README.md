@@ -1,4 +1,6 @@
-# Backups
+# Backup and Recovery
+
+**Skills:** Proxmox Backup Server, scheduled and synced backups, restore testing
 
 This covers how my guests (the containers and VMs) get backed up, what I've tested, and where the gap is.
 
@@ -23,7 +25,7 @@ flowchart LR
 
 **Two datastores.** The main store and its second copy sit on their own ZFS pools. A sync job copies from the first to the second each night.
 
-**Configs** are handled separately. [`collect.sh`](../04-services/collect.sh) gathers them into a private repo and stops if it finds a possible secret.
+**Configs** are handled separately. [`collect.sh`](../self-hosted-services/collect.sh) gathers them into a private repo and stops if it finds a possible secret.
 
 ## Testing a Restore
 
@@ -54,4 +56,4 @@ The options I'm looking at are Backblaze B2 or a spare laptop. Neither is set up
 
 ---
 
-[Back to README](../README.md) | [Next: Monitoring](../07-monitoring/monitoring.md)
+[All skills](../README.md) | Next: [Monitoring and Alerting](../monitoring-and-alerting/README.md)

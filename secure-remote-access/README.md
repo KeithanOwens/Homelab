@@ -1,4 +1,6 @@
-# Remote Access and HTTPS
+# Secure Remote Access and HTTPS
+
+**Skills:** Tailscale subnet routing, wildcard certificates, DNS-01, scoped API tokens
 
 This is how I reach my services, both at home and away, and how they get valid HTTPS without being opened to the internet.
 
@@ -40,8 +42,8 @@ flowchart LR
 
 ## What's Still Missing
 
-The Xfinity XB10 still handles routing, DHCP and WiFi, and no VLANs are configured yet. The plan to change that with OPNsense is on the [network page](../03-network-foundation/network-topology.md).
+The Xfinity XB10 still handles routing, DHCP and WiFi, and no VLANs are configured yet. The plan to change that with OPNsense is on the [network page](../network-design/README.md).
 
 ---
 
-[Back to README](../README.md) | [Next: Backups](../06-backups/backups.md)
+[All skills](../README.md) | Next: [Backup and Recovery](../backup-and-recovery/README.md)
