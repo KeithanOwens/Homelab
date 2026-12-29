@@ -109,3 +109,42 @@
 
   render();
 }
+
+// The timeline. Without JavaScript the months show as a plain list.
+{
+  const stages = [...document.querySelectorAll('#stages li')];
+  const months = stages.map(li => li.querySelector('h3').textContent);
+  // [month it arrives, name, detail, icon, month it steps back]
+  const gear = [
+    [0, 'Gaming PC', 'First server', '<rect x="11" y="4" width="22" height="36" rx="3"/><circle cx="22" cy="15" r="6"/><circle cx="22" cy="30" r="5"/>', 1],
+    [1, 'Workstation', 'Main server', '<rect x="9" y="4" width="26" height="36" rx="3"/><path d="M14 11h16M14 17h16M14 23h16"/><circle cx="29" cy="33" r="2"/>'],
+    [2, 'TV cable link', 'Carries the network', '<path d="M4 22h10M30 22h10"/><rect x="14" y="13" width="16" height="18" rx="3"/><path d="M19 22h6"/>'],
+    [2, 'Network switch', 'Connects the rooms', '<rect x="4" y="13" width="36" height="18" rx="3"/><path d="M10 25v-5h4v5zM20 25v-5h4v5zM30 25v-5h4v5z"/>'],
+    [3, 'Mini PC', 'Second server', '<rect x="7" y="12" width="30" height="20" rx="4"/><path d="M13 19h12"/><circle cx="30" cy="26" r="2"/>'],
+    [3, 'Remote control', 'Screen and keyboard', '<rect x="8" y="7" width="28" height="19" rx="3"/><path d="M12 35h20M22 26v4"/>'],
+    [4, 'Nightly backups', 'With tested restores', '<ellipse cx="22" cy="11" rx="13" ry="5"/><path d="M9 11v22c0 3 6 5 13 5s13-2 13-5V11M9 22c0 3 6 5 13 5s13-2 13-5"/>'],
+    [4, 'Alerts and updates', 'From one place', '<path d="M22 6c-8 0-11 6-11 13 0 8-3 10-5 13h32c-2-3-5-5-5-13 0-7-3-13-11-13zM18 36a4 4 0 0 0 8 0"/>'],
+  ];
+  document.getElementById('kit').innerHTML = gear.map(([, name, text, icon]) =>
+    `<div><svg viewBox="0 0 44 44">${icon}</svg><b>${name}</b><span>${text}</span></div>`).join('');
+  document.getElementById('when').innerHTML =
+    `<input type="range" id="month" min="0" max="${months.length - 1}" value="0" aria-label="Month in 2026">
+    <div>${months.map(m => `<button tabindex="-1" aria-hidden="true">${m.slice(0, 3)}</button>`).join('')}</div>`;
+  const slider = document.getElementById('month');
+  const cards = [...document.getElementById('kit').children], labels = [...document.querySelectorAll('#when button')];
+  const show = () => {
+    const now = +slider.value;
+    slider.setAttribute('aria-valuetext', months[now]);
+    slider.style.setProperty('--at', now / (months.length - 1) * 100 + '%');
+    stages.forEach((li, i) => li.classList.toggle('now', i === now));
+    labels.forEach((b, i) => b.classList.toggle('now', i === now));
+    cards.forEach((c, i) => {
+      const [from, , , , rest] = gear[i];
+      c.className = now < from ? 'soon' : now === from ? 'new' : now >= rest ? 'rest' : '';
+    });
+  };
+  slider.oninput = show;
+  labels.forEach((b, i) => b.onclick = () => { slider.value = i; show(); });
+  document.getElementById('grow').classList.add('ready');
+  show();
+}
