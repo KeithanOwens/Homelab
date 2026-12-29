@@ -25,6 +25,12 @@ footer.band::before,footer.band::after{background:url(side/plugs.svg) 50% 0 no-r
 .pup{position:absolute;bottom:calc(100% - 5px);left:calc(50% - 28px);width:56px;cursor:pointer}
 .pup svg{display:block;width:100%;height:auto;overflow:visible}
 .pup i{position:absolute;left:25px;bottom:2px;width:6px;height:6px;border-radius:50%;background:#8fc4ff}
+.pup :is(.shut,.glad,.shades,.hat,.lamp){display:none}
+.pup.nap .open,.pup.happy .open{display:none}
+.pup.nap .shut,.pup.happy .glad,.pup.cool .shades,.pup.hardhat .hat,.pup.dark .lamp{display:block}
+.pup.nap::after{content:"z z";position:absolute;right:-8px;top:-14px;color:var(--soft);font-size:14px;font-weight:700}
+.pup b{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50%;width:max-content;max-width:104px;padding:6px 8px;border-radius:8px;background:var(--peri-light);color:#11121c;font-size:13px;line-height:1.3;text-align:center;visibility:hidden}
+.pup.talk b{visibility:visible}
 .pulse{position:absolute;width:6px;height:14px;border-radius:3px;background:var(--peri-light);box-shadow:0 0 12px var(--peri);pointer-events:none}
 .pulse.left{left:calc(var(--side)/2 - 3px)}
 .pulse.right{right:calc(var(--side)/2 - 3px)}

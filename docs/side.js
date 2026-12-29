@@ -25,6 +25,73 @@
     pup.innerHTML = pupSvg;
     const seen = new Set();
     let home = null, moving = false, wanted = null;
+
+    // Secrets. Finds are remembered in this browser only.
+    const total = 5, key = 'mudpup-secrets';
+    let found = new Set();
+    try { found = new Set(JSON.parse(localStorage.getItem(key)) || []); } catch {}
+    const bubble = document.createElement('b');
+    pup.append(bubble);
+    let hush;
+    const say = text => {
+      bubble.textContent = text;
+      pup.classList.add('talk');
+      clearTimeout(hush);
+      hush = setTimeout(() => pup.classList.remove('talk'), 3200);
+    };
+    const find = (id, text) => {
+      if (found.has(id)) return say(text);
+      found.add(id);
+      try { localStorage.setItem(key, JSON.stringify([...found])); } catch {}
+      say(`${text} ${found.size === total ? `That's all ${total} secrets!` : `Secret ${found.size} of ${total}`}`);
+    };
+    pup.classList.toggle('hardhat', found.has('hat'));
+
+    // 1: it naps when nobody moves, and gets caught when they come back.
+    let idle;
+    const awake = () => {
+      clearTimeout(idle);
+      idle = setTimeout(() => pup.classList.add('nap'), 30000);
+      if (pup.classList.contains('nap')) { pup.classList.remove('nap'); find('nap', 'I was awake!'); }
+    };
+    ['pointermove', 'pointerdown', 'keydown', 'scroll'].forEach(t => addEventListener(t, awake, { passive: true }));
+    awake();
+
+    // 2: stroking it back and forth with the mouse.
+    let lastX = 0, way = 0, strokes = 0, since = 0, glad;
+    pup.addEventListener('pointermove', e => {
+      const dx = e.clientX - lastX;
+      if (Math.abs(dx) < 4) return;
+      lastX = e.clientX;
+      if (e.timeStamp - since > 1500) { strokes = 0; since = e.timeStamp; }
+      if (Math.sign(dx) !== way) { way = Math.sign(dx); strokes++; }
+      if (strokes < 5 || pup.classList.contains('happy')) return;
+      strokes = 0;
+      pup.classList.add('happy');
+      clearTimeout(glad);
+      glad = setTimeout(() => pup.classList.remove('happy'), 2400);
+      find('pet', 'That tickles!');
+    });
+
+    // 3: clicking all ten drawings earns a hard hat (counted in the toys below).
+    const clicked = new Set();
+
+    // 4: typing sudo.
+    let typed = '';
+    addEventListener('keydown', e => {
+      typed = (typed + e.key).slice(-4).toLowerCase();
+      if (typed !== 'sudo') return;
+      pup.classList.add('cool');
+      find('sudo', 'Access granted.');
+    });
+
+    // 5: unplugging the server in the main drawing.
+    document.addEventListener('click', () => {
+      const dark = document.querySelector('#modes [aria-pressed=true]')?.textContent === 'Unplug the server';
+      if (dark && !pup.classList.contains('dark')) find('dark', 'Who hit the lights?');
+      pup.classList.toggle('dark', dark);
+    });
+
     const offCenter = t => { const b = t.getBoundingClientRect(); return Math.abs(b.top + b.bottom - innerHeight); };
     // Go where the last click asked, or to the most central drawing if the current one has scrolled away.
     const settle = () => {
@@ -53,6 +120,7 @@
     pup.onclick = async e => {
       e.stopPropagation();
       if (moving) return;
+      if (found.size && !pup.classList.contains('talk')) say(`${found.size} of ${total} secrets found`);
       moving = true;
       for (let i = 0; i < 6 && !calm.matches; i++) {
         const drop = document.createElement('i');
@@ -86,6 +154,8 @@
         else { toy.classList.remove('go'); toy.offsetWidth; toy.classList.add('go'); }
         extra[name]?.(toy);
         pulse(toy);
+        clicked.add(name);
+        if (clicked.size === 10 && !pup.classList.contains('hardhat')) { pup.classList.add('hardhat'); find('hat', 'Hired!'); }
         wanted = toy;
         settle();
       };
