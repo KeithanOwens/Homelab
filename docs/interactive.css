@@ -1,7 +1,7 @@
 .modes button,.steps button{font:inherit;cursor:pointer;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px}
-button[aria-pressed=true]{background:#26314d;border-color:var(--blue)}
+button[aria-pressed=true]{background:#2d325c;border-color:var(--peri)}
 @media(hover:hover){button:hover{border-color:var(--soft)}}
-button:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+button:focus-visible{outline:2px solid var(--peri-light);outline-offset:3px}
 
 .hero{grid-template-areas:"text rack" "modes rack" "panel rack";grid-template-rows:auto auto 1fr;row-gap:0;align-items:start}
 .hero>div:first-child{grid-area:text}
@@ -17,19 +17,19 @@ button:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 
 .wire{fill:none;stroke-width:4;stroke:#46516d}
 .wire.coax{stroke-width:9;stroke:#5a6684}
-.flow{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 38;animation:go 2.4s linear infinite}
+.flow{fill:none;stroke:var(--peri);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 38;animation:go 2.4s linear infinite}
 .part{cursor:pointer;outline:none}
 .part,.edge{transition:opacity .25s}
 .hit{fill:transparent}
 .part .tile{stroke:transparent;stroke-width:2;transition:stroke .2s}
 .part:hover .tile{stroke:#46516d}
 .part:hover text{fill:#fff}
-.part.on .tile,.part:focus-visible .tile{stroke:var(--blue)}
-.pick .part.on>text,.part:focus-visible>text{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:6px}
+.part.on .tile,.part:focus-visible .tile{stroke:var(--peri)}
+.pick .part.on>text,.part:focus-visible>text{text-decoration:underline;text-decoration-color:var(--peri);text-decoration-thickness:2px;text-underline-offset:6px}
 .part.on>.tile~text{text-decoration:none}
 .rack.focus .part:not(.on),.rack.focus .edge:not(.on){opacity:.32}
 .rack.focus .edge:not(.on) .flow{display:none}
-.rack.focus .edge.on .wire{stroke:#5d78b8}
+.rack.focus .edge.on .wire{stroke:#7580cc}
 .part.off{opacity:.32}
 .part.off .net,.part.off .app,.part.off .mon,.part.off .store{fill:#5a6684}
 .panel:has(.steps){min-height:200px}

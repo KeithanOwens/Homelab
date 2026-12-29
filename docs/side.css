@@ -1,0 +1,19 @@
+/* Drawings in the side margins. Wide screens only, so phones and tablets never load them. */
+@media(min-width:1280px){
+.band{--side:max(110px,calc((100vw - 1160px)/2));position:relative;padding-inline:var(--side)}
+.band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:var(--side);pointer-events:none;background:var(--item,none) 50% var(--at)/min(62%,160px) auto no-repeat,url(side/cable.svg) 50% 0 repeat-y}
+.band::before{left:0;--at:30%}
+.band::after{right:0;--at:72%}
+.hero::before{--item:url(side/terminal.svg)}
+.hero::after{--item:url(side/lock.svg)}
+.story::before{--item:url(side/jack.svg)}
+.story::after{--item:url(side/splitter.svg)}
+.dash::before{--item:url(side/graph.svg)}
+.dash::after{--item:url(side/bell.svg)}
+#work::before{--item:url(side/switch.svg)}
+#work::after{--item:url(side/servers.svg)}
+.tested::before{--item:url(side/disk.svg)}
+.tested::after{--item:url(side/checks.svg)}
+footer.band::before,footer.band::after{background:url(side/plugs.svg) 50% 0 no-repeat}
+}
+@media print{.band::before,.band::after{display:none}}
