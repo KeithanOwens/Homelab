@@ -43,9 +43,21 @@
       if (found.has(id)) return say(text);
       found.add(id);
       try { localStorage.setItem(key, JSON.stringify([...found])); } catch {}
+      if (found.size === total) setTimeout(() => upgrade().catch(() => {}), 2200);
       say(`${text} ${found.size === total ? `That's all ${total} secrets!` : `Secret ${found.size} of ${total}`}`);
     };
     pup.classList.toggle('hardhat', found.has('hat'));
+
+    // All five found: it is rebuilt as a robot, and stays one on later visits.
+    const become = svg => { pup.querySelector('svg').outerHTML = svg; pup.classList.add('bot'); };
+    const upgrade = async () => {
+      const svg = await load('mudbot');
+      await play(pup.querySelector('svg'), [0, 3, -3, 4, -4, 5, -5, 0].map((x, i) => ({ transform: `translateX(${x}px)`, filter: `brightness(${1 + i * .5})` })), 900);
+      become(svg);
+      say('Upgrade complete!');
+      await play(pup.querySelector('svg'), [{ transform: 'scale(.4)', filter: 'brightness(5)' }, { transform: 'scale(1.35)', filter: 'brightness(2)', offset: .6 }, { transform: 'none', filter: 'none' }], 700);
+    };
+    if (found.size === total) load('mudbot').then(become, () => {});
 
     // 1: it naps when nobody moves, and gets caught when they come back.
     let idle;
@@ -116,11 +128,13 @@
       [{ transform: 'none' }, { transform: 'translateY(-30px) rotate(180deg)' }, { transform: 'rotate(360deg)' }],
       [{ transform: 'none' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-14deg)' }, { transform: 'none' }],
     ];
+    const fly = [{ transform: 'none' }, { transform: 'translateY(-44px)' }, { transform: 'translateY(-40px) rotate(-3deg)' }, { transform: 'translateY(-46px) rotate(3deg)' }, { transform: 'translateY(-40px)' }, { transform: 'none' }];
+    const chatter = ['Beep boop.', 'All systems go.', 'Mudpup 2.0'];
     let trick = 0;
     pup.onclick = async e => {
       e.stopPropagation();
       if (moving) return;
-      if (found.size && !pup.classList.contains('talk')) say(`${found.size} of ${total} secrets found`);
+      if (found.size && !pup.classList.contains('talk')) say(pup.classList.contains('bot') ? chatter[trick % chatter.length] : `${found.size} of ${total} secrets found`);
       moving = true;
       for (let i = 0; i < 6 && !calm.matches; i++) {
         const drop = document.createElement('i');
@@ -128,7 +142,11 @@
         const x = (i - 2.5) * 13;
         play(drop, [{ transform: 'none', opacity: 1 }, { transform: `translate(${x}px,-${28 - Math.abs(x) / 3}px)`, opacity: 1 }, { transform: `translate(${x * 1.4}px,8px)`, opacity: 0 }], 650).then(() => drop.remove());
       }
-      await play(pup, tricks[trick++ % tricks.length], 600);
+      const bot = pup.classList.contains('bot');
+      pup.classList.toggle('jet', bot);
+      await play(pup, bot ? fly : tricks[trick % tricks.length], bot ? 1300 : 600);
+      trick++;
+      pup.classList.remove('jet');
       moving = false;
       settle();
     };

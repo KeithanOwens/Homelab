@@ -25,12 +25,15 @@ footer.band::before,footer.band::after{background:url(side/plugs.svg) 50% 0 no-r
 .pup{position:absolute;bottom:calc(100% - 5px);left:calc(50% - 28px);width:56px;cursor:pointer}
 .pup svg{display:block;width:100%;height:auto;overflow:visible}
 .pup i{position:absolute;left:25px;bottom:2px;width:6px;height:6px;border-radius:50%;background:#8fc4ff}
-.pup :is(.shut,.glad,.shades,.hat,.lamp){display:none}
+.pup :is(.shut,.glad,.shades,.hat,.lamp,.jets){display:none}
 .pup.nap .open,.pup.happy .open{display:none}
-.pup.nap .shut,.pup.happy .glad,.pup.cool .shades,.pup.hardhat .hat,.pup.dark .lamp{display:block}
+.pup.nap .shut,.pup.happy .glad,.pup.cool .shades,.pup.hardhat .hat,.pup.dark .lamp,.pup.jet .jets{display:block}
 .pup.nap::after{content:"z z";position:absolute;right:-8px;top:-14px;color:var(--soft);font-size:14px;font-weight:700}
 .pup b{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50%;width:max-content;max-width:104px;padding:6px 8px;border-radius:8px;background:var(--peri-light);color:#11121c;font-size:13px;line-height:1.3;text-align:center;visibility:hidden}
 .pup.talk b{visibility:visible}
+.pup.bot svg{filter:drop-shadow(0 0 5px #7fe9ff66)}
+.pup.bot i{background:#7fe9ff}
+.pup.bot.cool .eyes{fill:var(--amber)}
 .pulse{position:absolute;width:6px;height:14px;border-radius:3px;background:var(--peri-light);box-shadow:0 0 12px var(--peri);pointer-events:none}
 .pulse.left{left:calc(var(--side)/2 - 3px)}
 .pulse.right{right:calc(var(--side)/2 - 3px)}
@@ -46,6 +49,8 @@ footer.band::before,footer.band::after{background:url(side/plugs.svg) 50% 0 no-r
 @media(min-width:1280px) and (prefers-reduced-motion:no-preference){
 .pup .eyes{transform-origin:50% 50%;animation:blink 4.5s infinite}
 .pup .gills{transform-origin:50% 50%;animation:sway 2.6s ease-in-out infinite alternate}
+.bot .fins,.bot .core{animation:glow 1.6s ease-in-out infinite alternate}
+.jet .jets{transform-origin:50% 0;animation:flame .12s infinite alternate}
 .graph.go .trace{stroke-dasharray:1;animation:draw 1.3s ease-out}
 .bell.go .swing{transform-origin:50% 0;animation:ring .9s ease-out}
 .switch.go .led{animation:led .3s 5 steps(1)}
@@ -59,6 +64,8 @@ footer.band::before,footer.band::after{background:url(side/plugs.svg) 50% 0 no-r
 }
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 @keyframes sway{to{transform:scale(1.06,.94)}}
+@keyframes glow{to{opacity:.35}}
+@keyframes flame{to{transform:scaleY(.65)}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes ring{20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
 @keyframes led{50%{fill:var(--green)}}
