@@ -15,5 +15,50 @@
 .tested::before{--item:url(side/disk.svg)}
 .tested::after{--item:url(side/checks.svg)}
 footer.band::before,footer.band::after{background:url(side/plugs.svg) 50% 0 no-repeat}
+.band.live::before,.band.live::after{--item:none}
+.toy{position:absolute;z-index:1;width:min(calc(var(--side)*.62),160px);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.toy.left{left:calc(var(--side)/2);top:30%;transform:translate(-50%,-30%)}
+.toy.right{right:calc(var(--side)/2);top:72%;transform:translate(50%,-72%)}
+.toy>svg{display:block;width:100%;height:auto;overflow:visible;transition:filter .2s,translate .2s}
+.toy:hover>svg{filter:brightness(1.3);translate:0 -3px}
+.toy g,.toy .platter{transform-box:fill-box}
+.pup{position:absolute;bottom:calc(100% - 5px);left:calc(50% - 28px);width:56px;cursor:pointer}
+.pup svg{display:block;width:100%;height:auto;overflow:visible}
+.pup i{position:absolute;left:25px;bottom:2px;width:6px;height:6px;border-radius:50%;background:#8fc4ff}
+.pulse{position:absolute;width:6px;height:14px;border-radius:3px;background:var(--peri-light);box-shadow:0 0 12px var(--peri);pointer-events:none}
+.pulse.left{left:calc(var(--side)/2 - 3px)}
+.pulse.right{right:calc(var(--side)/2 - 3px)}
+.toy text{font-family:Manrope,system-ui,sans-serif}
+.toy .out{fill:var(--peri-light);stroke:none;font-size:14px;font-weight:600}
+.lock .shackle{transform-origin:100% 100%;transition:transform .35s}
+.lock.go .shackle{transform:translateY(-12px) rotate(16deg)}
+.jack.go .led{fill:var(--green)}
+.tick{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .4s}
+.checks.go .tick{stroke-dashoffset:0;opacity:1}
+.sparks{opacity:0}
 }
-@media print{.band::before,.band::after{display:none}}
+@media(min-width:1280px) and (prefers-reduced-motion:no-preference){
+.pup .eyes{transform-origin:50% 50%;animation:blink 4.5s infinite}
+.pup .gills{transform-origin:50% 50%;animation:sway 2.6s ease-in-out infinite alternate}
+.graph.go .trace{stroke-dasharray:1;animation:draw 1.3s ease-out}
+.bell.go .swing{transform-origin:50% 0;animation:ring .9s ease-out}
+.switch.go .led{animation:led .3s 5 steps(1)}
+.switch.go .led:nth-of-type(even){animation-delay:.15s}
+.servers.go .led{animation:boot 1.8s}
+.disk.go .platter{transform-origin:48px 48px;transform-box:view-box;animation:spin 1.6s ease-in-out}
+.disk.go .arm{transform-origin:78px 98px;transform-box:view-box;animation:seek .4s 4 alternate}
+.splitter.go .sparks{opacity:1}
+.splitter.go .sparks circle{animation:sparkl .7s ease-in both}
+.splitter.go .sparks circle+circle{animation-name:sparkr}
+}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes sway{to{transform:scale(1.06,.94)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ring{20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+@keyframes led{50%{fill:var(--green)}}
+@keyframes boot{0%,35%{fill:#11121c}36%,60%{fill:var(--amber)}61%{fill:var(--green)}}
+@keyframes spin{to{transform:rotate(1080deg)}}
+@keyframes seek{to{transform:rotate(-10deg)}}
+@keyframes sparkl{to{transform:translate(-28px,22px);opacity:0}}
+@keyframes sparkr{to{transform:translate(28px,22px);opacity:0}}
+@media print{.band::before,.band::after,.toy{display:none}}
