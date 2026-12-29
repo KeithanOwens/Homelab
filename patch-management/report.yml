@@ -1,0 +1,50 @@
+- name: Count pending updates
+  hosts: all
+  gather_facts: false
+  ignore_unreachable: true
+  tasks:
+    - name: Check machine
+      ansible.builtin.raw: |
+        if command -v apk >/dev/null; then
+          out=$(apk -U upgrade -s) || exit 1
+          echo "$out" | grep -c Upgrading
+        else
+          apt-get update -qq -o APT::Update::Error-Mode=any >/dev/null 2>&1 || exit 1
+          out=$(apt-get -s dist-upgrade) || exit 1
+          echo "$out" | grep -c ^Inst
+          if ! systemd-detect-virt -cq; then
+            new=$(ls /boot/vmlinuz-* | sort -V | tail -n 1)
+            [ "$new" = "/boot/vmlinuz-$(uname -r)" ] || echo reboot
+          fi
+        fi
+        exit 0
+      register: result
+      changed_when: false
+      failed_when: false
+
+- name: Send report to Discord
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Post message
+      ansible.builtin.uri:
+        url: "{{ lookup('ansible.builtin.file', '/root/.discord_webhook') }}"
+        method: POST
+        body_format: json
+        status_code: [200, 204]
+        body:
+          content: |
+            **Weekly update report**
+            {% for h in groups['all'] %}
+            {% set r = hostvars[h].result | default({}) %}
+            {% set l = (r.stdout | default('')).split() %}
+            {% if r.unreachable | default(false) or r.rc | default(1) != 0 or not l %}
+            {{ h }}: CHECK FAILED
+            {% elif l[0] != '0' or 'reboot' in l %}
+            {{ h }}: {{ l[0] }} pending{{ ', reboot needed' if 'reboot' in l else '' }}
+            {% else %}
+            {{ h }}: up to date
+            {% endif %}
+            {% endfor %}
+      no_log: true

@@ -7,6 +7,7 @@ My homelab: two Proxmox hosts, with self-hosted DNS filtering, a password manage
 ![Caddy](https://img.shields.io/badge/Caddy-1F88C0?logo=caddy&logoColor=white)
 ![Grafana](https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white)
+![Ansible](https://img.shields.io/badge/Ansible-EE0000?logo=ansible&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
 ## Skills
@@ -32,6 +33,7 @@ My homelab: two Proxmox hosts, with self-hosted DNS filtering, a password manage
 |---|---|
 | [Backup and recovery](backup-and-recovery/README.md) | Nightly backups, a second copy and a tested restore |
 | [Monitoring and alerting](monitoring-and-alerting/README.md) | Metrics, logs and uptime checks with Discord alerts |
+| [Patch management with Ansible](patch-management/README.md) | One place to check and patch 11 machines, with a report to Discord |
 | [Linux and Proxmox troubleshooting](linux-and-proxmox-troubleshooting/README.md) | Real faults, written up as symptom, cause and fix |
 | [Config backup scripting](self-hosted-services/collect.sh) | Copies configs to a private repo and stops on common password and key formats |
 
@@ -58,6 +60,7 @@ flowchart TD
         ops["Monitoring"]
         bk["Backups"]
         pdm["Datacenter Manager"]
+        ans["Ansible"]
     end
     pdm -.->|"shown in one view"| bee["Beelink: Proxmox VE<br/>reserved for game servers"]
 
@@ -69,7 +72,7 @@ flowchart TD
     class net,remote net
     class gw,sw,proxy edge
     class core app
-    class ops,pdm mon
+    class ops,pdm,ans mon
     class bk store
     class bee app
     style p710 fill:#64748B1F,stroke:#64748B,rx:10,ry:10

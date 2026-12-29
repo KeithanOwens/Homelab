@@ -1,6 +1,6 @@
 # Linux and Proxmox Troubleshooting
 
-**Skills:** troubleshooting DNS, slow storage, container builds and IP conflicts
+**Skills:** troubleshooting DNS, slow storage, container builds, IP conflicts and package updates
 
 Problems I ran into while building the homelab, what caused them, and how I got past them. Where I am not sure of a cause, I say so.
 
@@ -53,6 +53,24 @@ zfs inherit sync <dataset>
 **Cause:** The phone suspends background tabs.
 
 **Fix:** Run `tmux` on the host.
+
+It caught me again during my first Ansible run: I closed the window halfway through an upgrade, without `tmux`. Instead of starting over, I checked from the host whether the package manager was still working. It was, so I let it finish and then ran the playbook again to confirm nothing was left.
+
+## Update checks failed on two Proxmox products
+
+**Symptom:** Ansible could not refresh the package list on Proxmox Backup Server and Proxmox Datacenter Manager. The error was `401 Unauthorized`.
+
+**Cause:** Both still had Proxmox's enterprise repository turned on, which needs a paid subscription.
+
+**Fix:** I disabled that repository on each one. The free no-subscription repository was already set up, so updates worked right away.
+
+## ZFS services showed as failed inside containers
+
+**Symptom:** The same two containers listed three failed ZFS services. My patching playbook stops when it finds a failed service, so this would have blocked it.
+
+**Cause:** Most likely, the Proxmox packages install those services, but ZFS runs on the host, so they can't work inside a container.
+
+**Fix:** I masked the three services in those two containers.
 
 ---
 

@@ -44,6 +44,8 @@ On 2026-12-24 I tested a restore with the Pi-hole container:
 3. Started it and confirmed the Pi-hole service was active.
 4. Deleted the copy.
 
+On 2026-12-29 I did a practice restore of Vaultwarden too, because the Pi-hole test alone didn't prove that my password manager would come back. It restored with no errors.
+
 I also tested the backup server's Discord alert path.
 
 ## Why I set it up this way
@@ -59,8 +61,6 @@ I also tested the backup server's Discord alert path.
 **An off-machine copy.** This is the big gap. The guests, both datastores and the weekly backup of the backup server are all inside one machine. A second disk does not help if I lose the whole P710.
 
 The options I'm looking at are Backblaze B2 or a spare laptop. Neither is set up yet.
-
-**A Vaultwarden restore test.** Vaultwarden is backed up, but I haven't tested restoring it. The Pi-hole test doesn't prove that my password manager would come back.
 
 ---
 

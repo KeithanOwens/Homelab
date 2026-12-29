@@ -26,6 +26,7 @@ This is the main box my core services run on. It has 64 GB of RAM and a ZFS mirr
 - Prometheus, Loki, Alloy and Grafana (native packages, no Docker)
 - Proxmox Backup Server
 - Proxmox Datacenter Manager
+- Ansible, for checking and patching the other machines
 - Homepage dashboard (Docker inside a Debian 13 VM)
 
 I picked this route because it lets me experiment with new services with much less risk of breaking the others, and I can back up, restore or rebuild each one on its own.
@@ -33,7 +34,7 @@ I picked this route because it lets me experiment with new services with much le
 ## Beelink EQR6
 A Ryzen 5 6600H mini PC with 16 GB of soldered RAM and a 500 GB NVMe drive, plugged straight into the XB10. It also runs Proxmox VE 9, but it isn't clustered with the P710. Proxmox Datacenter Manager on the P710 shows both hosts in one place.
 
-I reserved it for game servers. No game server is running on it right now. A Minecraft server managed with Crafty ran there earlier, and its world is saved.
+I reserved it for game servers. No game server is running on it right now. Crafty, the panel I manage Minecraft servers with, is installed and ready for the next one. The world from the last server is saved.
 
 ## Xfinity XB10 gateway
 This is the ISP-provided modem/router combo, currently running in its **normal stock mode**. It's handling routing, DHCP, and WiFi for the whole house right now.

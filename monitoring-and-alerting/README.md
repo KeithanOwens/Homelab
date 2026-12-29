@@ -59,7 +59,7 @@ The dashboard file is here if you want to import it: [homelab-overview.json](hom
 
 ## Where the alerts go
 
-My alerts go to Discord. There are four sources:
+My alerts go to Discord, along with the [update report from Ansible](../patch-management/README.md). There are four sources:
 
 - **Uptime Kuma** sends an alert when something is down.
 - **Proxmox** sends its warnings and errors.
@@ -79,10 +79,10 @@ A configured alert and a working alert are not the same thing, so I am listing t
 | Uptime Kuma to Discord | Yes |
 | Proxmox to Discord | Yes |
 | Backup Server to Discord | Yes |
-| Grafana disk rule to Discord | Not yet |
+| Grafana disk rule to Discord | Yes, on 2026-12-29 |
 
 Details of the nightly backups and sync, including what they do not protect against yet, are on the [backups page](../backup-and-recovery/README.md).
 
 ---
 
-[All skills](../README.md) | Next: [Linux and Proxmox Troubleshooting](../linux-and-proxmox-troubleshooting/README.md)
+[All skills](../README.md) | Next: [Patch Management with Ansible](../patch-management/README.md)

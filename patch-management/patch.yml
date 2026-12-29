@@ -1,0 +1,39 @@
+# Patches the guests. Debian guests go one at a time, and a failure stops the run.
+# Never reboots anything and never touches the Proxmox hosts.
+- name: Patch Debian guests
+  hosts: debian
+  serial: 1
+  max_fail_percentage: 0
+  tasks:
+    - name: Upgrade packages
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: dist
+
+    - name: Look for failed services
+      ansible.builtin.command: systemctl --failed --no-legend --plain
+      register: failed_units
+      changed_when: false
+      failed_when: failed_units.rc != 0 or failed_units.stdout | length > 0
+
+    - name: Find newest installed kernel
+      ansible.builtin.shell: ls /boot/vmlinuz-* | sort -V | tail -n 1
+      register: newest_kernel
+      changed_when: false
+      when: ansible_facts['virtualization_type'] != 'lxc'
+
+    - name: Say if a reboot is needed
+      ansible.builtin.debug:
+        msg: "REBOOT NEEDED: running {{ ansible_facts['kernel'] }}, newest is {{ newest_kernel.stdout | basename }}"
+      when:
+        - newest_kernel is not skipped
+        - newest_kernel.stdout | basename != 'vmlinuz-' ~ ansible_facts['kernel']
+
+- name: Patch Alpine guests
+  hosts: alpine
+  gather_facts: false
+  tasks:
+    - name: Upgrade packages
+      ansible.builtin.raw: apk -U upgrade
+      register: result
+      changed_when: result.stdout is search("Upgrading")

@@ -1,0 +1,28 @@
+# Lists pending updates. Refreshes package indexes, installs nothing.
+- name: Check Debian guests
+  hosts: debian
+  gather_facts: false
+  tasks:
+    - name: Refresh package index
+      ansible.builtin.apt:
+        update_cache: true
+      changed_when: false
+
+    - name: List pending updates
+      ansible.builtin.command: apt-get -s dist-upgrade
+      register: pending
+      changed_when: false
+
+    - name: Show pending updates
+      ansible.builtin.debug:
+        msg: "{{ pending.stdout_lines | select('match', '^(Inst|Remv) ') | list }}"
+
+    - name: List failed services
+      ansible.builtin.command: systemctl --failed --no-legend --plain
+      register: failed_units
+      changed_when: false
+
+    - name: Show failed services
+      ansible.builtin.debug:
+        msg: "{{ failed_units.stdout_lines }}"
+      when: failed_units.stdout | length > 0

@@ -1,5 +1,6 @@
 # Output of collect.sh. It holds real addresses, so it never belongs in this public repo.
 # Leave this file out of the private repo, or the configs will not be committed.
+/self-hosted-services/ansible/
 /self-hosted-services/host/
 /self-hosted-services/guests/
 /self-hosted-services/caddy/

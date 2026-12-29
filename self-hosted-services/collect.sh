@@ -5,7 +5,7 @@
 set -u
 : "${DOCKER_VM:?set DOCKER_VM to user@host of the Docker VM}"
 cd "$(dirname "$0")" || exit 1
-mkdir -p host guests caddy monitoring homepage vaultwarden
+mkdir -p ansible host guests caddy monitoring homepage vaultwarden
 
 copy() { cp "$1" "$2" 2>/dev/null || echo "skipped: $1"; }
 pull() { pct pull "$1" "$2" "$3" 2>/dev/null || echo "skipped: CT $1 $2"; }
@@ -26,6 +26,8 @@ for f in /etc/pve/lxc/*.conf /etc/pve/qemu-server/*.conf; do
   copy "$f" "guests/$(basename "$f")"
 done
 
+for f in ansible.cfg inventory.ini check.yml patch.yml report.yml; do pull 107 "/root/ansible/$f" "ansible/$f"; done
+pull 107 /etc/cron.d/ansible-report ansible/cron
 pull 101 /etc/caddy/Caddyfile caddy/Caddyfile
 pull 105 /etc/prometheus/prometheus.yml monitoring/prometheus.yml
 pull 105 /etc/loki/config.yml monitoring/loki.yml
@@ -47,7 +49,7 @@ pattern="$pattern|(^|[^a-z])($names)[\"']?[[:space:]]*[:=][[:space:]]*[\"']?[^[:
 pattern="$pattern|(^|[^a-z])($names)[[:space:]]+[\"']?[A-Za-z0-9+/_-]{16}"
 pattern="$pattern|[$]2[abxy][$][0-9]{2}[$]|://[^/:@[:space:]]+:[^/@[:space:]]+@|bearer[[:space:]]+[A-Za-z0-9]|tskey-"
 pattern="$pattern|(^|[^a-z])(pass|pwd|credentials)[\"']?[[:space:]]*[:=][[:space:]]*[\"']?[^[:space:]\"'{/]"
-found=$(grep -rIlEi "$pattern" host guests caddy monitoring homepage vaultwarden)
+found=$(grep -rIlEi "$pattern" ansible host guests caddy monitoring homepage vaultwarden)
 if [ -n "$found" ]; then
   echo "STOP: possible secret in these files. Do not commit:"
   echo "$found"

@@ -29,6 +29,7 @@
     ['Keeping it running', [
       ['backup-and-recovery', 'Backup and recovery', 'Nightly backups, and a test that one really restores'],
       ['monitoring-and-alerting', 'Monitoring and alerting', 'How I find out when something breaks'],
+      ['patch-management', 'Updates with Ansible', 'How I check and update 11 machines from one place'],
       ['linux-and-proxmox-troubleshooting', 'Troubleshooting', 'Real problems, what caused them and how I got past them'],
     ]],
   ];

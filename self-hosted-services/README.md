@@ -17,6 +17,7 @@ flowchart LR
         mon[Prometheus, Loki, Alloy, Grafana, Uptime Kuma]
         pbs[Proxmox Backup Server]
         pdm[Datacenter Manager]
+        ans[Ansible]
         caddy --> apps
         caddy --> dns
         caddy --> mon
@@ -36,7 +37,7 @@ flowchart LR
     class remote,lan net
     class caddy edge
     class apps,dns app
-    class mon,pdm mon
+    class mon,pdm,ans mon
     class pbs store
     class discord alert
     class beelink app
@@ -56,6 +57,7 @@ flowchart LR
 | Proxmox Backup Server | LXC | Deduplicated backups |
 | Homepage | Docker in a VM | Dashboard |
 | Proxmox Datacenter Manager | LXC | One view of both hosts |
+| Ansible | LXC | Checks and patches the hosts and guests |
 
 ## The dashboard
 
@@ -71,6 +73,7 @@ Homepage is where I start. It links to both hosts and the main services, and a g
 - **Storage by importance.** Core services sit on a ZFS mirror (`local-zfs`), replaceable guests on a single SSD (`fast`), and backups on two more pools (`tank`, copied to `scratch`).
 - **Backups.** Nightly to Proxmox Backup Server, plus a nightly copy to a second datastore on a separate disk. See [Backup and recovery](../backup-and-recovery/README.md).
 - **Monitoring.** Metrics, logs and alerts. See [Monitoring and alerting](../monitoring-and-alerting/README.md).
+- **Patching.** Ansible patches the guests one at a time. See [Patch management](../patch-management/README.md).
 - **Configs in Git.** [`collect.sh`](collect.sh) copies configs from the P710 and its main guests into a private repo, and stops if it finds a common password or key format.
 
 ## Problems solved

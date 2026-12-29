@@ -89,7 +89,7 @@ Instead of running a separate machine for every service, I'm using Proxmox on th
 Only the P710 uses Pi-hole for DNS so far. The rest of the house doesn't use it yet. I plan to move it over once OPNsense is in place.
 
 **Beelink EQR6 for game servers**
-A second Proxmox VE host, reserved for game servers and plugged straight into the XB10. It isn't clustered with the P710; Proxmox Datacenter Manager on the P710 shows both hosts in one place. No game server is running on it right now.
+A second Proxmox VE host, reserved for game servers and plugged straight into the XB10. It isn't clustered with the P710; Proxmox Datacenter Manager on the P710 shows both hosts in one place. No game server is running on it right now, but Crafty is installed and ready for the next one.
 
 **Tailscale for remote access**
 The P710 runs Tailscale as a subnet router. This gives me encrypted access into my home network from anywhere without opening ports on the XB10 or exposing anything directly to the internet.
