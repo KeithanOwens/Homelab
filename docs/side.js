@@ -23,13 +23,14 @@
     const pup = document.createElement('div');
     pup.className = 'pup';
     pup.innerHTML = pupSvg;
-    const seen = new Set();
-    let home = null, moving = false, wanted = null;
+    const seen = new Set(), partly = new Set(); // drawings fully in view, and partly in view
+    let home = null, moving = false, wanted = null, asked = null;
 
     // Secrets. Finds are remembered in this browser only.
-    const total = 5, key = 'mudpup-secrets';
-    let found = new Set();
-    try { found = new Set(JSON.parse(localStorage.getItem(key)) || []); } catch {}
+    const key = 'mudpup-secrets';
+    const ids = ['nap', 'pet', 'hat', 'sudo', 'dark'], found = new Set();
+    const recall = () => { try { JSON.parse(localStorage.getItem(key)).forEach(id => ids.includes(id) && found.add(id)); } catch {} };
+    recall();
     const bubble = document.createElement('b');
     pup.append(bubble);
     let hush;
@@ -40,13 +41,18 @@
       hush = setTimeout(() => pup.classList.remove('talk'), 3200);
     };
     const find = (id, text) => {
-      if (found.has(id)) return say(text);
+      const had = found.has(id);
+      if (id !== 'hat' && id !== 'pet') { asked = null; settle(); } // be in view for this
+      recall(); // another tab may have found some
+      if (had) return say(text);
       found.add(id);
       try { localStorage.setItem(key, JSON.stringify([...found])); } catch {}
       if (found.size === total) setTimeout(() => upgrade().catch(() => {}), 2200);
       say(`${text} ${found.size === total ? `That's all ${total} secrets!` : `Secret ${found.size} of ${total}`}`);
     };
+    const total = ids.length;
     pup.classList.toggle('hardhat', found.has('hat'));
+    pup.classList.toggle('cool', found.has('sudo'));
 
     // All five found: it is rebuilt as a robot, and stays one on later visits.
     const become = svg => { pup.querySelector('svg').outerHTML = svg; pup.classList.add('bot'); };
@@ -98,16 +104,16 @@
     });
 
     // 5: unplugging the server in the main drawing.
-    document.addEventListener('click', () => {
+    ['click', 'keyup'].forEach(t => document.addEventListener(t, () => {
       const dark = document.querySelector('#modes [aria-pressed=true]')?.textContent === 'Unplug the server';
       if (dark && !pup.classList.contains('dark')) find('dark', 'Who hit the lights?');
       pup.classList.toggle('dark', dark);
-    });
+    }));
 
     const offCenter = t => { const b = t.getBoundingClientRect(); return Math.abs(b.top + b.bottom - innerHeight); };
     // Go where the last click asked, or to the most central drawing if the current one has scrolled away.
     const settle = () => {
-      const next = wanted || (seen.has(home) ? null : [...seen].sort((a, b) => offCenter(a) - offCenter(b))[0]);
+      const next = wanted || (seen.has(home) || (home === asked && partly.has(home)) ? null : [...seen].sort((a, b) => offCenter(a) - offCenter(b))[0]);
       if (next && !moving) visit(next);
     };
 
@@ -173,8 +179,8 @@
         extra[name]?.(toy);
         pulse(toy);
         clicked.add(name);
-        if (clicked.size === 10 && !pup.classList.contains('hardhat')) { pup.classList.add('hardhat'); find('hat', 'Hired!'); }
-        wanted = toy;
+        if (clicked.size === 10 && !pup.classList.contains('hardhat')) { pup.classList.add('hardhat'); find('hat', 'Safety first!'); }
+        wanted = asked = toy;
         settle();
       };
       band.classList.add('live');
@@ -184,9 +190,12 @@
 
     // Follow the reader down the page, but stay put while the current drawing is in view.
     const watch = new IntersectionObserver(list => {
-      list.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target));
+      list.forEach(e => {
+        seen[e.intersectionRatio >= .95 ? 'add' : 'delete'](e.target);
+        partly[e.isIntersecting ? 'add' : 'delete'](e.target);
+      });
       settle();
-    });
+    }, { threshold: [0, .95], rootMargin: '-120px 0px 0px 0px' });
     toys.forEach(t => watch.observe(t));
   };
 

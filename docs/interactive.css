@@ -27,10 +27,10 @@ button:focus-visible{outline:2px solid var(--peri-light);outline-offset:3px}
 .part.on .tile,.part:focus-visible .tile{stroke:var(--peri)}
 .pick .part.on>text,.part:focus-visible>text{text-decoration:underline;text-decoration-color:var(--peri);text-decoration-thickness:2px;text-underline-offset:6px}
 .part.on>.tile~text{text-decoration:none}
-.rack.focus .part:not(.on),.rack.focus .edge:not(.on){opacity:.32}
+.rack.focus .part:not(.on),.rack.focus .edge:not(.on){opacity:.65}
 .rack.focus .edge:not(.on) .flow{display:none}
 .rack.focus .edge.on .wire{stroke:#7580cc}
-.part.off{opacity:.32}
+.part.off{opacity:.65}
 .part.off .net,.part.off .app,.part.off .mon,.part.off .store{fill:#5a6684}
 .panel:has(.steps){min-height:200px}
 .rack .tool{font-size:14px;font-weight:500;fill:var(--soft)}
@@ -65,9 +65,24 @@ button:focus-visible{outline:2px solid var(--peri-light);outline-offset:3px}
 .kit b{font-size:15px}
 .kit span{margin-top:4px;font-size:14px;color:var(--soft)}
 .kit .new{border-color:var(--peri);background:#2d325c}
-.kit .rest{opacity:.45}
+.kit .rest{opacity:.75}
 .kit .soon{border-style:dashed;background:none;transform:scale(.96)}
 .kit .soon>*{visibility:hidden}
 @media(max-width:1000px){.grow{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.kit{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kit div{padding:10px 12px}.kit svg{width:32px;height:32px;margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.kit div{transition:none}}
+
+@media(forced-colors:active){
+.rack,.kit svg,.when input,.speed i,.two li::before{forced-color-adjust:none}
+.rack{background:#171930}.rack text{fill:#f0f1fb}
+button[aria-pressed=true]{outline:3px solid Highlight}
+}
+@media print{
+:root{--ink:#111;--soft:#333;--bg:#fff;--deep:#fff;--panel:#ddd;--line:#999;--peri:#3a3f9e;color-scheme:light}
+.hero,.tested{background:none}
+.modes,.when,.kit,.panel{display:none}
+.rack{background:#171930;print-color-adjust:exact;border-radius:12px}.rack text{fill:#f0f1fb}.rack .tool{fill:#b0b4d0}
+.ready ol{display:block}.ready li{visibility:visible}
+.grow{display:block}
+.button{background:none;padding:0;color:#3a3f9e}
+}

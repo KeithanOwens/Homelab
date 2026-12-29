@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cloudscapelab.com/">
 <meta property="og:image" content="https://cloudscapelab.com/dashboard.jpg">
+<meta property="og:image:alt" content="Monitoring screen for the homelab, showing that all services are up">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#11121c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -22,8 +24,9 @@
     <a class="brand" href="#top">cloudscapelab</a>
     <div>
       <a href="#work">Projects</a>
-      <a href="#progress">Progress</a>
+      <a class="extra" href="#progress">Progress</a>
       <a href="https://github.com/KeithanOwens/homelab">GitHub</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 </header>
@@ -32,14 +35,13 @@
 <section class="band hero">
   <div>
     <h1>Hi, I'm Keithan. I&nbsp;build and run my own servers at home.</h1>
-    <p class="lead">I work in IT support, and this is my homelab: a place to practice by running things I really use. It keeps my passwords, backs itself up every night and tells me when something breaks.</p>
-    <p class="actions"><a class="button" href="#work">See the projects</a> <a href="https://github.com/KeithanOwens/homelab">View it on GitHub</a></p>
+    <p class="lead">I work in IT support, and this is my homelab: a place to practice by running things I really use. It keeps my passwords, makes backups every night and tells me when something breaks.</p>
+    <p class="actions"><a class="button" href="#work">See the projects</a> <a href="https://github.com/KeithanOwens/homelab">Code and write-ups on GitHub</a></p>
   </div>
   <div class="modes" id="modes" role="group" aria-label="What to show on the drawing"></div>
-  <div class="panel" id="panel" aria-live="polite"></div>
-  <svg class="rack" viewBox="28 12 520 588" role="group" aria-labelledby="rt rd">
+  <svg class="rack" viewBox="28 12 520 588" role="group" aria-labelledby="rt" aria-describedby="rd">
     <title id="rt">Drawing of the homelab</title>
-    <desc id="rd">The internet reaches a router. The router connects to a second server directly, and to a network switch over TV cable. The switch connects to the main server, which runs eight services.</desc>
+    <desc id="rd">The internet reaches a router. The router connects to a second server directly, and to a network switch over TV cable. The switch connects to the main server, shown with eight of its services.</desc>
     <defs>
       <linearGradient id="case" x1="0" x2="1"><stop offset="0" stop-color="#2b3347"/><stop offset="1" stop-color="#1b2130"/></linearGradient>
       <linearGradient id="pale" x1="0" x2="1"><stop offset="0" stop-color="#dfe5f2"/><stop offset="1" stop-color="#a9b4cb"/></linearGradient>
@@ -78,19 +80,20 @@
     <text x="262" y="292">Main server</text></g>
     <g id="bays"></g>
   </svg>
+  <div class="panel" id="panel" aria-live="polite"></div>
 </section>
 
 <section class="band grow" id="grow">
   <div class="tale">
     <h2>Watch the lab grow</h2>
-    <p>All of this came together in 2026, one piece at a time.</p>
+    <p>All of this came together in 2026, one piece at a time. Slide back to February to see where it started.</p>
     <div class="when" id="when"></div>
     <ol id="stages" aria-live="polite">
       <li><h3>February</h3><p>My first server was a gaming PC. It kept my photos in an app called Immich and ran a Minecraft server.</p></li>
       <li><h3>June</h3><p>My uncle gave me a Lenovo workstation with a graphics card and plenty of processor cores. It became my main server.</p></li>
       <li><h3>August</h3><p>I set up the home network. It runs over the TV cable in the walls to a network switch, which connects the rooms.</p></li>
       <li><h3>November</h3><p>Two early Christmas presents arrived: a mini PC, now my second server, and a small box that lets me control a server's screen and keyboard from somewhere else.</p></li>
-      <li><h3>December</h3><p>I wiped the main server and rebuilt it from scratch. Now it backs itself up every night, tells me when something breaks, and I can update everything from one place.</p></li>
+      <li><h3>December</h3><p>I wiped the main server and rebuilt it from scratch. Now it makes backups every night, tells me when something breaks, and I can update my machines from one place.</p></li>
     </ol>
   </div>
   <div class="kit" id="kit" aria-hidden="true"></div>
@@ -109,9 +112,9 @@
 
 <section class="band dash">
   <h2>Keeping an eye on everything</h2>
-  <p>This screen shows how both servers are doing. If a service stops working, I get a message on Discord. The spike at 2 AM is the nightly backup.</p>
-  <a href="dashboard.jpg"><picture><source media="(max-width:600px)" srcset="dashboard-phone.jpg" width="931" height="369"><img src="dashboard-wide.jpg" width="1861" height="369" loading="lazy" alt="Monitoring screen with processor use, memory use and uptime for both servers, and a graph of processor use over a day"></picture></a>
-  <p class="note">Screenshot from December 28, 2026. <a href="https://github.com/KeithanOwens/homelab/blob/main/monitoring-and-alerting/README.md">How the monitoring works</a></p>
+  <p>This screen shows how both servers are doing. If a service stops working, I get a message on Discord. The orange spike at 2 AM is the nightly backup.</p>
+  <a href="dashboard.jpg"><picture><source media="(max-width:600px)" srcset="dashboard-phone.jpg" width="931" height="369"><img src="dashboard-wide.jpg" width="1861" height="369" loading="lazy" alt="Monitoring screen showing that all services are up, with server statistics and a graph of processor use over a day"></picture></a>
+  <p class="note">Screenshot from December 28, 2026. Select it to see the full screen. <a href="https://github.com/KeithanOwens/homelab/blob/main/monitoring-and-alerting/README.md">How the monitoring works</a></p>
 </section>
 
 <section class="band" id="work">
@@ -152,9 +155,9 @@
 </section>
 </main>
 
-<footer class="band">
+<footer class="band" id="contact">
   <p><b>Keithan</b><br>Questions or feedback? I'd like to hear from you.<br><a href="mailto:keithan@cloudscapelab.com">keithan@cloudscapelab.com</a></p>
-  <a class="button" href="https://github.com/KeithanOwens/homelab">View it on GitHub</a>
+  <a class="button" href="https://github.com/KeithanOwens/homelab">Code and write-ups on GitHub</a>
 </footer>
 <script src="main.js"></script>
 <script src="interactive.js"></script>

@@ -15,7 +15,7 @@
     'Caddy': ['Secure web', 'Caddy gives each service its own web address and an encrypted connection, the padlock you see in a browser.', 'secure-remote-access', 'How it works'],
     'Pi-hole': ['Ad blocking', 'Pi-hole blocks ads and known harmful sites. Only the main server uses it so far. The rest of my home comes next, once I have my own router.', 'self-hosted-services', 'More on the services'],
     'Vaultwarden': ['Passwords', 'Vaultwarden is a password manager that I run myself. It is backed up every night, and I\'ve practiced restoring it.', 'self-hosted-services', 'More on the services'],
-    'Homepage': ['Start page', 'One page with links to everything I run, and a dot that shows whether each main service is up.', 'self-hosted-services', 'See the start page'],
+    'Homepage': ['Start page', 'One page with links to my main services, and a dot that shows whether each main service is up.', 'self-hosted-services', 'See the start page'],
     'Grafana': ['Dashboards', 'Grafana turns numbers from both servers into graphs, so I can see how they are doing at a glance.', 'monitoring-and-alerting', 'How the monitoring works'],
     'Uptime Kuma': ['Status checks', 'Uptime Kuma keeps checking that each main service answers. If one stops, I get a message on Discord.', 'monitoring-and-alerting', 'How the alerts work'],
     'Loki': ['Logs', 'Loki keeps a record of what the main server has been doing, which helps when I need to work out what went wrong.', 'monitoring-and-alerting', 'How the monitoring works'],
@@ -39,13 +39,13 @@
     ]],
     ['Install updates', 'patch-management', [
       ['Which machines need updates?', 'A tool called Ansible checks all 11 machines, counting both servers and the separate spaces inside them. It sends me the list on Discord.', [...all, 'beelink', 'switch', 'coax', 'router', 'internet'], ['lan', 'coax', 'bee', 'isp']],
-      ['First, a way back', 'I save a snapshot of each service before I update it. If an update goes wrong, I can put it back the way it was.', all, []],
+      ['First, a way back', 'I save a snapshot of each service before I update it. If an update goes wrong, that gives me a way to undo it. I haven\'t needed it yet.', all, []],
       ['One at a time', 'The services are updated one after another. If one has a problem, the rest are left alone until I\'ve had a look.', ['p710', 'Grafana'], []],
       ['Check that it all still works', 'The status checks show me that everything came back. After updating the backup system, I also ran a real backup to be sure.', ['p710', 'Uptime Kuma', 'Backups'], []],
       ['The servers go last', 'Restarting the main server takes everything on it down for a few minutes, so I do that by hand when I\'m at home.', ['p710', 'beelink'], []],
     ]],
     ['Unplug the server', 'monitoring-and-alerting', [
-      ['Everything on it stops', 'All eight services run on this one machine, so they go down together. So does my way in from outside.', all, [], all],
+      ['Everything on it stops', 'Everything in this box runs on one machine, so it all goes down together. So does my way in from outside.', all, [], all],
       ['The home stays online', 'The internet and WiFi don\'t depend on this server, so everyone else can carry on. The second server keeps running too.', ['internet', 'router', 'coax', 'switch', 'beelink'], ['isp', 'coax', 'bee'], all],
       ['The alerts stop too', 'The system that watches for problems runs on the same machine, so it can\'t report its own outage.', ['Grafana', 'Uptime Kuma', 'Loki'], [], all],
       ['What I take from it', 'Something outside this machine should be watching it. Playing through failures like this shows me what to improve.', ['p710'], [], all],
@@ -59,6 +59,7 @@
     svg.querySelectorAll('.part').forEach(p => {
       p.classList.toggle('on', !!lit && lit.includes(p.dataset.part));
       p.classList.toggle('off', off.includes(p.dataset.part));
+      p.setAttribute('aria-pressed', !lit && p.dataset.part === picked);
     });
     svg.querySelectorAll('.edge').forEach(e => e.classList.toggle('on', edges.includes(e.dataset.edge)));
   };
@@ -72,7 +73,7 @@
       svg.classList.add('pick');
       const p = parts[picked];
       $('panel').innerHTML = p ? `<h2>${p[0]}</h2><p>${p[1]}</p>${link(p[2], p[3])}`
-        : '<h2>Tap anything in the drawing</h2><p>You\'ll get a short note on what it does.</p>';
+        : '<h2>Pick anything in the drawing</h2><p>You\'ll get a short note on what it does.</p>';
       return;
     }
     svg.classList.remove('pick');
@@ -128,7 +129,7 @@
   document.getElementById('kit').innerHTML = gear.map(([, name, text, icon]) =>
     `<div><svg viewBox="0 0 44 44">${icon}</svg><b>${name}</b><span>${text}</span></div>`).join('');
   document.getElementById('when').innerHTML =
-    `<input type="range" id="month" min="0" max="${months.length - 1}" value="0" aria-label="Month in 2026">
+    `<input type="range" id="month" min="0" max="${months.length - 1}" value="${months.length - 1}" aria-label="Month in 2026">
     <div>${months.map(m => `<button tabindex="-1" aria-hidden="true">${m.slice(0, 3)}</button>`).join('')}</div>`;
   const slider = document.getElementById('month');
   const cards = [...document.getElementById('kit').children], labels = [...document.querySelectorAll('#when button')];
