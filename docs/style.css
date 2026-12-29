@@ -36,7 +36,7 @@ nav .brand{flex-shrink:0;color:var(--ink);font-weight:700;font-size:17px}
 .speed b{font-size:clamp(19px,2.4vw,26px)}
 .speed i{grid-column:1/-1;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--peri-light)) 0/var(--w) 100% no-repeat var(--panel)}
 
-.dash{background:var(--deep)}
+#work{background:var(--deep)}
 .dash img{display:block;width:100%;height:auto;margin-top:32px;border-radius:10px;border:1px solid var(--line)}
 
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px}
