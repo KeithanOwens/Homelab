@@ -11,7 +11,8 @@ h3{font-size:18px;font-weight:600;color:var(--soft)}
 p{margin:16px 0 0;max-width:62ch;color:var(--soft)}
 a{color:var(--peri);text-underline-offset:4px}
 a:focus-visible{outline:2px solid var(--peri-light);outline-offset:4px;border-radius:4px}
-.note{font-size:15px}
+.note{font-size:16px}
+.dash .note{max-width:none}
 
 header.band{padding-block:14px;background:var(--deep)}
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -31,9 +32,12 @@ nav .brand{flex-shrink:0;color:var(--ink);font-weight:700;font-size:17px}
 @keyframes go{to{stroke-dashoffset:-40}}
 .net{fill:var(--blue)}.app{fill:#5EEAD4}.mon{fill:var(--purple)}.store{fill:var(--amber)}
 
-.speed{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:22px}
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;gap:0 clamp(32px,6vw,88px);align-items:start}
+.story h2{grid-column:1/-1}
+.story .note{grid-column:1;font-size:17px}
+.speed{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:22px;grid-column:2;grid-row:2/4}
 .speed li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline}
-.speed b{font-size:clamp(19px,2.4vw,26px)}
+.speed span,.speed b{font-size:18px}
 .speed i{grid-column:1/-1;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--peri-light)) 0/var(--w) 100% no-repeat var(--panel)}
 
 #work{background:var(--deep)}
@@ -58,7 +62,8 @@ footer{background:var(--deep);display:flex;flex-wrap:wrap;gap:20px;justify-conte
 footer.band{padding-block:40px}
 footer p{margin:0}footer b{color:var(--ink)}
 
+@media(max-width:900px){.story{grid-template-columns:minmax(0,1fr)}.speed,.story .note{grid-column:auto;grid-row:auto}.speed{margin-top:28px}}
 @media(max-width:820px){.hero,.tested,.cols{grid-template-columns:minmax(0,1fr)}.cols{gap:32px}.rack{max-width:520px;margin-inline:auto}}
 @media(max-width:379px){nav div a[href*=github]{display:none}}
-@media(max-width:480px){nav .extra{display:none}.two{grid-template-columns:1fr}.button{font-size:15px}.speed span{font-size:15px}}
+@media(max-width:480px){nav .extra{display:none}.two{grid-template-columns:1fr}.button{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

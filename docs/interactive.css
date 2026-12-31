@@ -27,10 +27,10 @@ button:focus-visible{outline:2px solid var(--peri-light);outline-offset:3px}
 .part.on .tile,.part:focus-visible .tile{stroke:var(--peri)}
 .pick .part.on>text,.part:focus-visible>text{text-decoration:underline;text-decoration-color:var(--peri);text-decoration-thickness:2px;text-underline-offset:6px}
 .part.on>.tile~text{text-decoration:none}
-.rack.focus .part:not(.on),.rack.focus .edge:not(.on){opacity:.65}
+.rack.focus .part:not(.on),.rack.focus .edge:not(.on){opacity:.7}
 .rack.focus .edge:not(.on) .flow{display:none}
 .rack.focus .edge.on .wire{stroke:#7580cc}
-.part.off{opacity:.65}
+.part.off{opacity:.7}
 .part.off .net,.part.off .app,.part.off .mon,.part.off .store{fill:#5a6684}
 .panel:has(.steps){min-height:200px}
 .rack .tool{font-size:14px;font-weight:500;fill:var(--soft)}
@@ -71,6 +71,44 @@ button:focus-visible{outline:2px solid var(--peri-light);outline-offset:3px}
 @media(max-width:1000px){.grow{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.kit{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kit div{padding:10px 12px}.kit svg{width:32px;height:32px;margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.kit div{transition:none}}
+
+/* Things that move in the drawing. */
+.room{fill:#141628;stroke:#2a2e50;stroke-width:1.5;transition:fill .5s}
+.rack:has([data-part=p710].off) .room.b{fill:#0c0d16}
+.cloud{fill:#1f2738;stroke:var(--blue);stroke-width:2}
+.part.on .cloud{fill:#2d325c}
+.screen{fill:#0d1018}
+.key{fill:var(--peri)}.key path{fill:none;stroke:var(--peri);stroke-width:3}
+.ping{fill:var(--peri-light);opacity:0}
+.rack.open .screen{fill:var(--green)}.rack.open .key{fill:#0d1018}.rack.open .key path{stroke:#0d1018;transform:translate(5px,-1px)}
+.rack.pinged .ping{opacity:1}.rack.pinged .key{opacity:0}
+.disk rect{fill:#0d1018;stroke:#46516d;stroke-width:2}.disk circle{fill:none;stroke:#7580cc;stroke-width:3}
+.disk.full rect{fill:var(--amber);stroke:var(--amber)}.disk.full circle{stroke:#0d1018}
+.led{fill:var(--green)}.led.busy{fill:var(--amber)}.part.off .led{fill:#46516d}
+.part.off .tile{stroke:transparent}
+.outlet{fill:url(#pale)}.slots{stroke:#0d1018;stroke-width:3}
+.cord{fill:none;stroke:var(--peri);stroke-width:5;stroke-linecap:round}
+.pin rect{fill:var(--peri)}.prongs{stroke:var(--peri);stroke-width:4}
+.pin{transition:transform .3s cubic-bezier(.3,1.6,.6,1)}
+.cord.out,.pulled .cord.in{opacity:0}.pulled .cord.out{opacity:1}
+.pulled .pin{transform:translate(40px,8px)}
+.part[data-part=plug]:hover :is(.pin rect,.outlet){fill:var(--peri-light)}
+.rack.focus .part[data-part=plug]{opacity:1}
+.packet{pointer-events:none}
+.packet circle{fill:var(--peri-light)}.packet path{fill:none;stroke:#11121c;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.part:focus-visible>.hit:first-child{stroke:var(--peri-light);stroke-width:2.5}
+/* The nightly backup turns the top of the page to night. */
+.moon{fill:var(--peri-light);opacity:0;transition:opacity .8s}
+.night .moon{opacity:1}
+header.band,.hero{transition:background-color .8s}
+.hero{background:linear-gradient(transparent,#1f2246) var(--deep)}
+.night :is(header.band,.hero){background-color:#0b0c15}
+.night .hero{background-image:linear-gradient(transparent,#11132a)}
+.rack .label{font-size:16.5px}
+@media(max-width:480px){.rack .label{font-size:18px}}
+@media(min-width:821px){.rack{align-self:start}.panel{min-height:262px}.say{min-height:110px}}
+@media(max-width:600px){.modes button:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.pin,.room,.moon,header.band,.hero{transition:none}}
 
 @media(forced-colors:active){
 .rack,.kit svg,.when input,.speed i,.two li::before{forced-color-adjust:none}
